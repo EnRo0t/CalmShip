@@ -50,7 +50,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #mkt,#kit{position:fixed;inset:16px 16px 16px auto;width:min(560px,calc(100% - 32px));display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:10px;background:#1a100af5;border:1px solid #fbe9cf26}
 #mkt header,#mktsum,#kit header,#kit .sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}#mkt h1,#kit h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#mktgold,#kitfood{font-size:20px;color:#ffcf6e;font-variant-numeric:tabular-nums}#mktcap,#kitfeel,#larder,#dishes small{color:#e3c7a2}
 #mktnote,#kitnote{margin:0;min-height:2.7em;line-height:1.35;color:#ffc98a}
-#qtys{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#qtys span{color:#e3c7a2;margin-right:4px}#qtys [aria-pressed=true]{background:#fbe9cf;color:#22130a;font-weight:600}
+#qtys,#jobs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#qtys span,#jobs span{color:#e3c7a2;margin-right:4px}#jobs button{flex:1 1 auto;padding:0 8px}#jobs #jobquit{flex:none;padding:0 14px}#mktnote,#qtys,#jobs{flex-shrink:0}#jobs #jobtxt{flex:1 0 100%;font-variant-numeric:tabular-nums}#shift{color:#ffc98a;line-height:1.3}#shift:empty{display:none}#qtys [aria-pressed=true]{background:#fbe9cf;color:#22130a;font-weight:600}
 #list{overflow:auto;min-height:0;margin:0 -6px;padding:0 6px}#mkt table{width:100%;border-collapse:collapse}
 #mkt th,#mkt td{padding:4px 6px;text-align:right;font-weight:500;border-top:1px solid #fbe9cf1f;font-variant-numeric:tabular-nums}#mkt thead th{position:sticky;top:0;z-index:1;background:#1a100a;color:#e3c7a2;border:0;font-size:15px}
 #mkt th:first-child{text-align:left}#mkt th span{display:block;line-height:1.2;font-weight:600}#mkt small{display:block;font-size:14px;line-height:1.2;color:#e3c7a2}#mkt .none td:nth-child(2){color:#b09676}
@@ -58,7 +58,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #kit{inset:16px auto 16px 16px}#larder{margin:0;line-height:1.35}
 #dishes{padding:0 14px 0 0;overflow:auto;min-height:0}#dishes ul{list-style:none;margin:0;padding:0}#dishes h2{margin:0 0 4px;font-size:18px;line-height:1.2;font-weight:600;color:#ffc98a}#dishes ul+h2{margin-top:14px}#dishes button{min-width:104px;font-variant-numeric:tabular-nums}#dishes li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 14px;padding:7px 0;border-top:1px solid #fbe9cf1f}#dishes b{display:block;font-weight:600;line-height:1.25}#dishes small{display:block;font-size:14px;line-height:1.25}#dishes .miss{color:#ffb08a}#dishes li>span{white-space:nowrap;font-variant-numeric:tabular-nums}
 #eat,#cook.ready,#drink,#dishes .ready{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#food,#cup{line-height:1.3}#cup{color:#ffc98a}#cup:empty{display:none}
-@media(max-width:640px){#dishes li{grid-template-columns:1fr auto}#dishes li>span{grid-column:1;color:#e3c7a2}#dishes button{grid-column:2;grid-row:1/3}#mkt,#kit{inset:0;width:auto;border:0;border-radius:0;padding:12px;gap:8px}#mkt td{width:76px}#mkt td:nth-child(2){width:58px}}
+@media(max-width:640px){#jobs button{flex-basis:40%}#dishes li{grid-template-columns:1fr auto}#dishes li>span{grid-column:1;color:#e3c7a2}#dishes button{grid-column:2;grid-row:1/3}#mkt,#kit{inset:0;width:auto;border:0;border-radius:0;padding:12px;gap:8px}#mkt td{width:76px}#mkt td:nth-child(2){width:58px}}
 #sav{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:16px;border-radius:10px;background:#1a100a;color:inherit;border:1px solid #fbe9cf26}#sav::backdrop{background:#050302a6}#sav header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sav h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#sav p{margin:12px 0;line-height:1.4;color:#e3c7a2}#sav .row{justify-content:flex-start}#savnote{color:#ffc98a!important}#savnote:empty{display:none}#savout,#savyes{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#savout:hover:enabled,#savyes:hover{background:#ec6328}#opensav{background:#1a100ad9}#opensav:hover{background:#3d2718}
 #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
 #msg:empty{display:none}
@@ -87,7 +87,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 </div>
 </div>
 <div id="hud">
-  <div id="clock"><div id="time" role="timer">00:00</div><div><div id="warm"><b id="temp"></b> <span id="feel"></span></div><div id="food"></div><div id="cup"></div><div id="info" aria-live="polite"></div><div id="trip"></div></div></div>
+  <div id="clock"><div id="time" role="timer">00:00</div><div><div id="warm"><b id="temp"></b> <span id="feel"></span></div><div id="food"></div><div id="cup"></div><div id="shift"></div><div id="info" aria-live="polite"></div><div id="trip"></div></div></div>
   <div class="row">
     <button id="add" title="Tecla L">Echar un leño</button>
     <label>Cada leño <select id="per">
@@ -133,7 +133,8 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
   <header><h1 id="mkth">Mercado</h1><button id="mktclose" title="Tecla Escape">Cerrar</button></header>
   <p id="mktsum"><b id="mktgold"></b><span id="mktcap"></span></p>
   <p id="mktnote" aria-live="polite"></p>
-  <div id="qtys" role="group" aria-label="Cantidad por pulsación"><span>De una vez</span><button data-q="1" aria-pressed="false">1</button><button data-q="10" aria-pressed="true">10</button><button data-q="max" aria-pressed="false">Máximo</button><button id="work" hidden>Trabajar en el muelle (+60)</button></div>
+  <div id="qtys" role="group" aria-label="Cantidad por pulsación"><span>De una vez</span><button data-q="1" aria-pressed="false">1</button><button data-q="10" aria-pressed="true">10</button><button data-q="max" aria-pressed="false">Máximo</button></div>
+  <div id="jobs" role="group" aria-label="Trabajar en el muelle" hidden><span id="jobtxt">Trabajar en el muelle</span><button id="jobquit" hidden></button></div>
   <div id="list"><table><thead><tr><th scope="col">Producto</th><th scope="col">A bordo</th><th scope="col">Comprar</th><th scope="col">Vender</th></tr></thead><tbody id="goods"></tbody></table></div>
 </section>
 <section id="chart" aria-label="Carta de navegación" hidden>
@@ -1257,7 +1258,7 @@ addEventListener("keydown", e => {
   ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), t: () => room === "cabina" ? kettleKey() : goRoom("cabina", () => openKit(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
 });
 let beat = 0;
-setInterval(() => { settle(); save(); ui(); tempUI(); bodyUI(); if (kitOn) kitUI(); if (state && typeof voy !== "undefined") { sail(); if (room === "maquinas") maqUI(); if (room === "bodega" || beat % 4 === 0) bodUI(); if (mktOn && beat % 8 === 0) mktUI(); if (beat++ % 4 === 0) { chartUI(); if (voy.trip) saveVoy(); } } }, 250);
+setInterval(() => { settle(); save(); ui(); tempUI(); bodyUI(); jobStep(); if (kitOn) kitUI(); if (state && typeof voy !== "undefined") { sail(); if (room === "maquinas") maqUI(); if (room === "bodega" || beat % 4 === 0) bodUI(); if (mktOn && beat % 8 === 0) mktUI(); if (beat++ % 4 === 0) { chartUI(); if (voy.trip) saveVoy(); } } }, 250);
 ui();
 
 // Clic en la leña o la estufa; arrastrar o mover el ratón mira alrededor
@@ -1864,12 +1865,13 @@ function chartUI() {
     s = `${nmi(n)} millas (${nmi(n * 1.852)} km). A ${dec(voy.kn * o.v)} nudos son ${dur(h)} y ${pal(need)} de carbón. ${far > max ? `No te llega: con el carbón que llevas haces ${nmi(max)} millas. Compra más, añade una escala o baja la marcha.` : `Si zarpas ahora, llegas ${when(Date.now() + h / voy.rate * 3.6e6)}.`}`; tl = `Ruta a ${dest} trazada`;
   }
   else { s = (news ? news + " " : "") + "Elige un destino, o pulsa un puerto o un punto del mar en la carta."; tl = news || `En puerto: ${voy.ship.name}`; }
+  if (voy.job) s = `Estás trabajando en el muelle. Para zarpar, termina el turno o déjalo desde el mercado. ${s}`;
   setText($("route"), s); setText($("trip"), tl);
   setText($("legs"), voy.stops.length > 1 || (T && voy.stops.length) ? [T ? T.from : voy.ship.name, ...voy.stops.map(q => q.name)].join(" → ") : "");
   if (document.activeElement !== $("from")) $("from").value = T ? T.from : voy.ship.name;
   if (document.activeElement !== $("to")) $("to").value = dest || "";
-  for (const i of ["from", "to", "kn"]) $(i).disabled = !!T;
-  $("go").hidden = !!T && !T.dock; setText($("go"), T ? "Seguir viaje" : "Zarpar"); setText($("stop"), T?.dock ? "Terminar aquí" : "Fondear aquí"); $("undo").hidden = !!T; $("stop").hidden = !T; $("go").disabled = !plan && !T; $("undo").disabled = !voy.stops.length;
+  for (const i of ["from", "to", "kn"]) $(i).disabled = !!T || i === "from" && !!voy.job;
+  $("go").hidden = !!T && !T.dock; setText($("go"), T ? "Seguir viaje" : "Zarpar"); setText($("stop"), T?.dock ? "Terminar aquí" : "Fondear aquí"); $("undo").hidden = !!T; $("stop").hidden = !T; $("go").disabled = !plan && !T || !!voy.job; $("undo").disabled = !voy.stops.length;
 }
 function addStop(p) { if (sailing() || voy.stops.length > 11) return; const l = voy.stops.at(-1) || voy.ship; if (Math.abs(l.lon - p.lon) + Math.abs(l.lat - p.lat) < .02) return; news = ""; voy.stops.push({ name: p.name, lon: p.lon, lat: p.lat }); saveVoy(); replan(); }
 $("ports").innerHTML = PORTS.map(p => p.name).sort((a, b) => a.localeCompare(b, "es")).map(n => `<option value="${n}">`).join("");
@@ -1880,7 +1882,7 @@ $("kn").value = voy.kn; if (!$("kn").value) $("kn").value = voy.kn = 12; $("rate
 $("kn").onchange = e => { voy.kn = +e.target.value; saveVoy(); chartUI(); };
 $("rate").onchange = e => { sail(); voy.rate = +e.target.value; if (voy.trip) voy.trip.rate = voy.rate; saveVoy(); chartUI(); };
 $("undo").onclick = () => { voy.stops.pop(); news = ""; saveVoy(); replan(); };
-$("go").onclick = () => { if (voy.trip) { if (!voy.trip.dock) return; audio(); delete voy.trip.dock; voy.trip.last = Date.now(); if (voy.eng.order === "para") voy.eng.order = "toda"; whistle(); saveVoy(); chartUI(); maqUI(); return; } if (!plan) return; audio(); const r = v => Math.round(v * 1e4) / 1e4; voy.trip = { pts: plan.pts.map(p => p.map(r)), dist: plan.dist.map(r), marks: plan.marks, from: voy.ship.name, kn: voy.kn, rate: voy.rate, done: 0, leg: 1, last: Date.now() }; if (voy.eng.order === "para") voy.eng.order = "toda"; maqUI(); news = ""; whistle(); saveVoy(); chartDirty = 2; chartUI(); $("stop").focus(); };
+$("go").onclick = () => { if (voy.job) return; if (voy.trip) { if (!voy.trip.dock) return; audio(); delete voy.trip.dock; voy.trip.last = Date.now(); if (voy.eng.order === "para") voy.eng.order = "toda"; whistle(); saveVoy(); chartUI(); maqUI(); return; } if (!plan) return; audio(); const r = v => Math.round(v * 1e4) / 1e4; voy.trip = { pts: plan.pts.map(p => p.map(r)), dist: plan.dist.map(r), marks: plan.marks, from: voy.ship.name, kn: voy.kn, rate: voy.rate, done: 0, leg: 1, last: Date.now() }; if (voy.eng.order === "para") voy.eng.order = "toda"; maqUI(); news = ""; whistle(); saveVoy(); chartDirty = 2; chartUI(); $("stop").focus(); };
 $("stop").onclick = () => { sail(); if (!voy.trip) return; const at = voy.trip.dock; voy.trip = null; voy.stops = []; plan = null; news = at ? `Te quedas en ${at}.` : "Has fondeado en alta mar."; saveVoy(); chartDirty = 2; chartUI(); };
 $("zin").onclick = () => { goal.k *= 1.8; clampView(goal); }; $("zout").onclick = () => { goal.k /= 1.8; clampView(goal); }; $("zall").onclick = world; $("zship").onclick = () => flyTo(voy.ship.lon, voy.ship.lat, Math.max(goal.k, 24));
 $("openmap").onclick = () => room === "cabina" ? openMap(true) : goRoom("cabina", () => openMap(true)); $("close").onclick = () => openMap(false); $("add2").onclick = () => addLog();
@@ -2407,15 +2409,13 @@ function trade(k, buy) {
   coinSound(Math.min(7, 2 + n / 8 | 0)); burst("lowpass", 260, .3, .2); saveVoy(); mktUI(); bodUI(); maqUI(); chartUI(); ui(); envDirty = true;
 }
 let envDirty = false;
-// Ayudas para no quedarse varado: carbonero en alta mar y jornal en el muelle
+// Ayudas para no quedarse varado: carbonero en alta mar (el jornal del muelle está más abajo)
 const supplyCost = () => Math.min(voy.hold.gold, (voy.eng.bunker < 1 ? 240 : 0) + (voy.hold.wood < 1 ? 60 : 0));
 function resupply() {
   if (portNow()) return; const h = voy.hold, c = voy.eng.bunker < 1, w = h.wood < 1; if (!c && !w) return; const cost = supplyCost(); h.gold -= cost; if (c) voy.eng.bunker += 60; if (w) h.wood += 10;
   maqHint = bodNote = `Un barco de suministros te pasa ${[c && "60 paladas de carbón", w && "10 haces de leña"].filter(Boolean).join(" y ")}${cost ? ` por ${oro(cost)} de oro` : ". Invita la casa"}.`; maqHintUntil = bodNoteUntil = performance.now() + 5000; whistle(); saveVoy(); maqUI(); bodUI(); ui();
 }
-const broke = () => portNow() && voy.hold.gold < 40 && !cargo();
 $("barge").onclick = $("supply").onclick = resupply;
-$("work").onclick = () => { if (!broke()) return; voy.hold.gold += 60; mktNote = "Has descargado barcos en el muelle: ganas 60 de oro."; audio(); coinSound(5); saveVoy(); mktUI(); bodUI(); };
 
 const rows = {};
 for (const k in GOODS) {
@@ -2426,7 +2426,7 @@ function mktUI() {
   if (!mktOn) return; const port = portNow(), to = nextPort(), h = voy.hold;
   setText($("mkth"), port ? `Mercado de ${port}` : "Inventario"); setText($("mktgold"), `${oro(h.gold)} de oro`); setText($("mktcap"), `Bodega: ${cargo()} de ${HOLD_MAX} bultos`);
   setText($("mktnote"), mktNote || (port ? (to ? `Tu próximo puerto es ${to}: debajo de cada producto ves a cuánto lo pagan hoy allí.` : "Traza una ruta en el mapa para comparar con los precios del destino.") : "En alta mar no hay mercado. Podrás comerciar al llegar a puerto."));
-  $("work").hidden = !broke(); $("qtys").hidden = !port;
+  $("qtys").hidden = !port;
   for (const k in rows) {
     const r = rows[k], p = port && priceAt(k, port), n = stock(k), s = h.goods[k], t = to && priceAt(k, to), g = GOODS[k], w = g.name.toLowerCase();
     setText(r.n, String(n)); r.tr.className = n ? "" : "none";
@@ -2434,7 +2434,7 @@ function mktUI() {
     r.B.hidden = !p?.ask; r.S.hidden = !p; if (p) { setText(r.B, p.ask ? String(p.ask) : ""); setText(r.S, String(p.bid)); const q = qty === "max" ? "todo lo posible" : qty; r.B.setAttribute("aria-label", `Comprar ${q} de ${w} a ${p.ask}`); r.S.setAttribute("aria-label", `Vender ${q} de ${w} a ${p.bid}`); r.B.disabled = h.gold < p.ask || roomFor(k) < 1; r.S.disabled = !n; r.B.className = t && t.bid > p.ask && g.z ? "good" : ""; r.S.className = g.z && s && p.bid > s.c / s.n ? "good" : ""; }
   }
 }
-function openMkt(on) { if (on === mktOn) return; mktOn = on; audio(); if (on) { if (mapOn) openMap(false); if (kitOn) openKit(false); mktNote = ""; sail(); } syncUI(); mktUI(); (on ? $("mktclose") : $("openbod")).focus({ preventScroll: true }); }
+function openMkt(on) { if (on === mktOn) return; mktOn = on; audio(); if (on) { if (mapOn) openMap(false); if (kitOn) openKit(false); mktNote = ""; sail(); } syncUI(); mktUI(); (on ? $("mktclose") : $("openbod")).focus({ preventScroll: true }); jobUI(); }
 $("mktclose").onclick = () => openMkt(false); $("openmkt").onclick = $("trade").onclick = $("mktmap").onclick = () => openMkt(true);
 for (const b of document.querySelectorAll("#qtys [data-q]")) b.onclick = () => { qty = b.dataset.q; for (const c of document.querySelectorAll("#qtys [data-q]")) c.setAttribute("aria-pressed", c === b); mktUI(); };
 
@@ -2635,10 +2635,39 @@ function stepKit(t, dt) {
 bodyUI();
 
 // ====================================================================
+// Trabajo en el muelle: turnos en tiempo real, que siguen con la página cerrada
+// ====================================================================
+const JOBS = { 5: 30, 15: 100, 30: 220, 60: 480 }, QUIT = 5;   // minutos: oro. El minuto se paga mejor cuanto más largo el turno; si lo dejas, a 5 por minuto entero
+let jobNews = "", jobNewsUntil = 0;
+const jobSoFar = j => Math.min(JOBS[j.mins], Math.max(0, Math.floor(j.mins - (j.end - Date.now()) / 6e4 + 1e-6)) * QUIT);
+const jobBtns = Object.entries(JOBS).map(([m, pay]) => { const b = document.createElement("button"); b.textContent = `${m} min: +${pay}`; b.setAttribute("aria-label", `Trabajar ${m} minutos por ${pay} de oro`); b.onclick = () => startJob(+m); $("jobquit").before(b); return b; });
+function startJob(mins) {
+  sail(); const port = portNow(); if (!port || voy.job) return; audio();
+  voy.job = { mins, port, end: Date.now() + mins * 6e4 }; jobNews = ""; mktNote = `Empiezas a descargar barcos en ${port}. Mientras, puedes seguir con tus cosas.`;
+  burst("lowpass", 200, .5, .3); burst("lowpass", 160, .4, .3, .35); saveVoy(); mktUI(); jobUI(); chartUI(); $("jobquit").focus({ preventScroll: true });
+}
+function endJob(pay, text) {
+  voy.job = null; voy.hold.gold += pay; jobNews = mktNote = text; jobNewsUntil = performance.now() + 12000; if (pay) coinSound(Math.min(7, 3 + pay / 100 | 0));
+  saveVoy(); mktUI(); jobUI(); bodUI(); chartUI();
+}
+$("jobquit").onclick = () => { const j = voy.job; if (!j) return; audio(); jobStep(); if (!voy.job) return; const pay = jobSoFar(j); endJob(pay, pay ? `Dejas el turno antes de tiempo y cobras ${pay} de oro.` : "Dejas el turno sin cobrar: no has llegado al minuto."); if (mktOn) jobBtns[0].focus({ preventScroll: true }); };
+function jobStep() {
+  const j = voy.job; if (j && Date.now() >= j.end) { if (mktOn && document.activeElement === $("jobquit")) $("mktclose").focus({ preventScroll: true }); ding(3); endJob(JOBS[j.mins], `Turno terminado en ${j.port}: ganas ${JOBS[j.mins]} de oro.`); } else jobUI();
+}
+function jobUI() {
+  const j = voy.job, left = j && mmss(Math.max(0, (j.end - Date.now()) / 1000));
+  setText($("shift"), j ? `Trabajando en el muelle: ${left}` : performance.now() < jobNewsUntil ? jobNews : "");
+  if (!mktOn) return; $("jobs").hidden = !portNow(); $("jobquit").hidden = !j; for (const b of jobBtns) b.hidden = !!j;
+  setText($("jobtxt"), j ? `Turno de ${j.mins} min: faltan ${left} para cobrar ${JOBS[j.mins]}` : "Trabajar en el muelle"); if (j) setText($("jobquit"), `Dejarlo (+${jobSoFar(j)})`);
+}
+if (voy.job && !Object.hasOwn(JOBS, voy.job.mins)) voy.job = null;
+jobStep();
+
+// ====================================================================
 // Exportar e importar la partida (JSON)
 // ====================================================================
 const SAVE_ID = "calmship", SAVE_V = 1;
-const snapshot = () => { settle(); sail(); return { juego: SAVE_ID, version: SAVE_V, guardado: new Date().toISOString(), estado: state, viaje: voy, clima: { mode: wxMode, now: climate, left: Math.max(0, wxUntil - Date.now()) }, luz: skyMode }; };
+const snapshot = () => { settle(); sail(); return { juego: SAVE_ID, version: SAVE_V, guardado: new Date().toISOString(), estado: state, viaje: { ...voy, job: voy.job ? { mins: voy.job.mins, left: voy.job.end - Date.now() } : null }, clima: { mode: wxMode, now: climate, left: Math.max(0, wxUntil - Date.now()) }, luz: skyMode }; };
 // Rehace la partida campo a campo: un archivo dañado o retocado no debe poder romper el juego. Devuelve null si no vale
 function readSave(d) {
   const obj = o => !!o && typeof o === "object" && !Array.isArray(o), num = (v, a, b, def) => Number.isFinite(v) ? clamp(v, a, b) : def, int = (v, a, b, def) => Math.floor(num(v, a, b, def)), has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
@@ -2661,6 +2690,8 @@ function readSave(d) {
     vo.trip = { pts: T.pts.map(q => [q[0], q[1]]), dist: [...T.dist], marks: [...T.marks], from: String(T.from ?? "").slice(0, 60), kn: [9, 12, 21].includes(T.kn) ? T.kn : kn, rate, done: num(T.done, 0, T.dist[N - 1], 0), leg: T.leg, last: now };
     if (PORTS.some(q => q.name === T.dock)) vo.trip.dock = T.dock;
   }
+  const at = vo.trip ? vo.trip.dock : PORTS.some(q => q.name === ship.name) ? ship.name : null;
+  if (at && obj(v.job) && [5, 15, 30, 60].includes(v.job.mins)) vo.job = { mins: v.job.mins, port: at, left: num(v.job.left, 0, v.job.mins * 6e4, 0) };
   const c = obj(d.clima) ? d.clima : {};
   return { st, vo, wx: { mode: has(WEATHER, c.mode) ? c.mode : "auto", now: has(WEATHER, c.now) ? c.now : "calma", until: now + num(c.left, 0, 72e4, 0) }, luz: ["manana", "mediodia", "tarde", "noche"].includes(d.luz) ? d.luz : "auto", at: new Date(d.guardado) };
 }
@@ -2687,7 +2718,7 @@ async function pickSave(file) {
 }
 function loadSave() {
   if (!incoming) return; if (incoming === "nueva") return newGame(); const { st, vo, wx, luz } = incoming, now = Date.now(), all = { "estufa-barco-clima2": JSON.stringify(wx), "estufa-barco-luz": luz };
-  st.last = now; all[KEY] = JSON.stringify(st); if (vo.trip) vo.trip.last = now; all[VKEY] = JSON.stringify(vo);
+  st.last = now; all[KEY] = JSON.stringify(st); if (vo.trip) vo.trip.last = now; if (vo.job) vo.job = { mins: vo.job.mins, port: vo.job.port, end: now + vo.job.left }; all[VKEY] = JSON.stringify(vo);
   const old = {}; sealed = true;
   try { for (const k in all) old[k] = localStorage.getItem(k); for (const k in all) localStorage.setItem(k, all[k]); }
   catch { try { for (const k in old) if (old[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, old[k]); } catch {} sealed = false; return savSay("El navegador no deja guardar datos en esta página, así que no se puede cargar la partida."); }
