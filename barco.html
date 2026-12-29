@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La estufa del barco</title>
+<meta name="claude:search" content="Juego tranquilo en 3D a bordo de un pequeño barco de vapor. Se alimenta la estufa de leña, que hace de temporizador, se cocina, se prepara té o café, se palea carbón en la caldera, se traza una ruta en un mapa del mundo y se comercia en los puertos. Cabina realista con ojo de buey, clima cambiante, sala de máquinas y bodega. Temporizador ambiental y simulador de navegación y comercio.">
 <meta name="claude:search" content="Temporizador ambiental en 3D con three.js: la cabina realista de un barco de vapor, con una estufa de leña que se alimenta para sumar minutos y un ojo de buey que cambia con la hora y el clima (lluvia, viento, calma soleada, nieve o tormenta). En la mesa hay un mapa del mundo interactivo donde se traza una ruta entre puertos y un barco de hojalata la recorre en tiempo real. En la sala de máquinas hay que echar carbón a la caldera de vapor para que el barco avance. En la bodega se guarda la mercancía que compras y vendes de puerto en puerto. Con esos ingredientes se cocina sobre la estufa. Sirve como pomodoro, juego tranquilo o fondo relajante.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600&display=swap">
 <style>
@@ -55,8 +56,8 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #mkt th:first-child{text-align:left}#mkt th span{display:block;line-height:1.2;font-weight:600}#mkt small{display:block;font-size:14px;line-height:1.2;color:#e3c7a2}#mkt .none td:nth-child(2){color:#b09676}
 #mkt td{width:88px}#mkt td button{width:100%;min-height:40px;padding:0 8px;font-variant-numeric:tabular-nums}#mkt .good{border-color:#8fc474;color:#b9e59f}
 #kit{inset:16px auto 16px 16px}#larder{margin:0;line-height:1.35}
-#dishes{list-style:none;margin:0;padding:0 14px 0 0;overflow:auto;min-height:0}#dishes li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 14px;padding:7px 0;border-top:1px solid #fbe9cf1f}#dishes b{display:block;font-weight:600;line-height:1.25}#dishes small{display:block;font-size:14px;line-height:1.25}#dishes .miss{color:#ffb08a}#dishes li>span{white-space:nowrap;font-variant-numeric:tabular-nums}
-#eat,#cook.ready{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#food{line-height:1.3}
+#dishes{padding:0 14px 0 0;overflow:auto;min-height:0}#dishes ul{list-style:none;margin:0;padding:0}#dishes h2{margin:0 0 4px;font-size:18px;line-height:1.2;font-weight:600;color:#ffc98a}#dishes ul+h2{margin-top:14px}#dishes button{min-width:104px;font-variant-numeric:tabular-nums}#dishes li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 14px;padding:7px 0;border-top:1px solid #fbe9cf1f}#dishes b{display:block;font-weight:600;line-height:1.25}#dishes small{display:block;font-size:14px;line-height:1.25}#dishes .miss{color:#ffb08a}#dishes li>span{white-space:nowrap;font-variant-numeric:tabular-nums}
+#eat,#cook.ready,#drink,#dishes .ready{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#food,#cup{line-height:1.3}#cup{color:#ffc98a}#cup:empty{display:none}
 @media(max-width:640px){#dishes li{grid-template-columns:1fr auto}#dishes li>span{grid-column:1;color:#e3c7a2}#dishes button{grid-column:2;grid-row:1/3}#mkt,#kit{inset:0;width:auto;border:0;border-radius:0;padding:12px;gap:8px}#mkt td{width:76px}#mkt td:nth-child(2){width:58px}}
 #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
 #msg:empty{display:none}
@@ -84,13 +85,14 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 </div>
 </div>
 <div id="hud">
-  <div id="clock"><div id="time" role="timer">00:00</div><div><div id="warm"><b id="temp"></b> <span id="feel"></span></div><div id="food"></div><div id="info" aria-live="polite"></div><div id="trip"></div></div></div>
+  <div id="clock"><div id="time" role="timer">00:00</div><div><div id="warm"><b id="temp"></b> <span id="feel"></span></div><div id="food"></div><div id="cup"></div><div id="info" aria-live="polite"></div><div id="trip"></div></div></div>
   <div class="row">
     <button id="add" title="Tecla L">Echar un leño</button>
     <label>Cada leño <select id="per">
       <option value="1">1 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="25">25 min</option>
     </select></label>
     <button id="cook" title="Tecla K">Cocinar</button>
+    <button id="drink" title="Tecla T" hidden>Beber</button>
     <button id="pause" title="Tecla P">Pausar</button>
     <button id="empty">Vaciar</button>
     <button id="sound" title="Tecla M" aria-pressed="true">Silenciar</button>
@@ -114,7 +116,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
   <header><h1 id="kith">Cocina</h1><button id="kitclose" title="Tecla Escape">Cerrar</button></header>
   <p class="sum"><b id="kitfood"></b><span id="kitfeel"></span></p>
   <p id="kitnote"></p><button id="eat" hidden>Comer</button>
-  <ul id="dishes"></ul>
+  <div id="dishes"><h2>Para beber, en la tetera</h2><ul id="drinks"></ul><h2>Para comer</h2><ul id="plates"></ul></div>
   <p id="larder"></p>
 </section>
 <section id="mkt" aria-labelledby="mkth" hidden>
@@ -178,19 +180,29 @@ const tempGoal = (n, env) => clamp(env + STOVE[Math.min(n, 5)], 6, 28);
 // Del todo saciado a sin fuerzas pasan unas 16 h. Con la página cerrada nunca baja del 25 %
 if (!Number.isFinite(state.food)) state.food = 80;
 if (!state.pantry) state.pantry = { pasta: 4, arroz: 4, carne: 4, pescado: 4, verduras: 8, aceite: 4, sal: 4 };   // despensa para empezar, en raciones
-function hunger(dt) { const f = Math.max(0, state.food - dt / 576); state.food = dt > 120 ? Math.max(f, Math.min(state.food, 25)) : f; }
+for (const k of ["te", "cafe"]) state.pantry[k] ??= 4;     // tazas para empezar, también en partidas ya guardadas
+if (!Number.isFinite(state.cosy)) state.cosy = 0;          // segundos que aún abriga la última taza
+// Con la cabina por debajo de 15 °C se gasta más energía: hasta un 60 % más a 7 °C. Una bebida caliente lo evita
+const chill = v => .6 * clamp((15 - v) / 8, 0, 1);
+function hunger(dt, v) {
+  const snug = Math.min(dt, state.cosy); state.cosy -= snug;
+  const f = Math.max(0, state.food - (dt + (dt - snug) * chill(v)) / 576); state.food = dt > 120 ? Math.max(f, Math.min(state.food, 25)) : f;
+}
 function cookFor(dt, quiet) { const c = state.cook; if (!c || c.left <= 0) return; c.left = Math.max(0, c.left - dt); if (!c.left && !quiet) ding(2); }   // solo avanza con fuego
+function brewFor(dt, quiet) { const b = state.brew; if (!b || b.left <= 0) return; b.left = Math.max(0, b.left - dt); if (!b.left && !quiet) kettleSong(); }
 function warm(dt, n) { const g = tempGoal(n, state.env); state.temp = g + (state.temp - g) * Math.exp(-dt / (g > state.temp ? WARM : COOL)); }
 
 function settle(quiet) {          // descuenta el tiempo real transcurrido, aunque la pestaña estuviera oculta
   const now = Date.now();
-  let dt = Math.max(0, (now - state.last) / 1000);
+  const dt = Math.max(0, (now - state.last) / 1000), before = state.temp;
   state.last = now;
-  hunger(dt);
+  burn(dt, quiet); hunger(dt, (before + state.temp) / 2);
+}
+function burn(dt, quiet) {
   if (state.paused || !state.logs.length) { warm(dt, state.paused && state.logs.length ? 1 : 0); return; }   // con el tiro cerrado solo quedan brasas
   while (dt > 0 && state.logs.length) {
     const top = state.logs.at(-1), use = Math.min(dt, top.left);
-    warm(use, state.logs.length); cookFor(use, quiet); top.left -= use; dt -= use;
+    warm(use, state.logs.length); cookFor(use, quiet); brewFor(use, quiet); top.left -= use; dt -= use;
     if (top.left <= 0.001) state.logs.pop();
   }
   if (dt > 0) warm(dt, 0);
@@ -1231,7 +1243,7 @@ $("add").onclick = addLog; $("pause").onclick = togglePause; $("sound").onclick 
 $("empty").onclick = () => { state.logs = []; state.paused = false; save(); ui(); };
 addEventListener("keydown", e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
-  ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
+  ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), t: () => room === "cabina" ? kettleKey() : goRoom("cabina", () => openKit(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
 });
 let beat = 0;
 setInterval(() => { settle(); save(); ui(); tempUI(); bodyUI(); if (kitOn) kitUI(); if (state && typeof voy !== "undefined") { sail(); if (room === "maquinas") maqUI(); if (room === "bodega" || beat % 4 === 0) bodUI(); if (mktOn && beat % 8 === 0) mktUI(); if (beat++ % 4 === 0) { chartUI(); if (voy.trip) saveVoy(); } } }, 250);
@@ -1240,7 +1252,7 @@ ui();
 // Clic en la leña o la estufa; arrastrar o mover el ratón mira alrededor
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 let down = null, hover = false;
-const hit = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, camera); return ray.intersectObjects(room === "bodega" ? bayZones : room === "maquinas" ? [coalZone, fireZone, teleZone] : [zone, stoveZone, tableZone, hatchZone, kitZone, ...(state.cook ? [panZone] : [])])[0]?.object; };
+const hit = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, camera); const l = ray.intersectObjects(room === "bodega" ? bayZones : room === "maquinas" ? [coalZone, fireZone, teleZone] : [zone, stoveZone, tableZone, hatchZone, kitZone, kettleZone, ...(state.cook ? [panZone] : [])]); return (l.find(h => h.object === kettleZone) ?? l[0])?.object; };
 canvas.addEventListener("pointerdown", e => {
   down = { x: e.clientX, y: e.clientY, lx: look.tx, ly: look.ty, far: false }; canvas.setPointerCapture(e.pointerId);
   if (mapOn) { fingers.set(e.pointerId, e); regrab(); Object.assign(goal, view); if (fingers.size > 1) down.far = true; }
@@ -1261,7 +1273,7 @@ canvas.addEventListener("pointermove", e => {
 canvas.addEventListener("pointerup", e => {
   const tap = down && !down.far;
   if (mapOn) { fingers.delete(e.pointerId); if (tap) clickChart(e); if (fingers.size) regrab(); else down = null; return; }
-  down = null; if (tap) { const o = hit(e); if (o?.userData.k) { bodSel = o.userData.k; bodNoteUntil = 0; bodUI(); } else if (o === kitZone || o === panZone) cookKey(); else if (o === tableZone) openMap(true); else if (o === hatchZone) goRoom("maquinas"); else if (o === teleZone) { const k = Object.keys(ORDERS); setOrder(k[(k.indexOf(voy.eng.order) + 1) % k.length]); } else if (o === coalZone || o === fireZone) shovelCoalIn(); else if (o) addLog(); }
+  down = null; if (tap) { const o = hit(e); if (o?.userData.k) { bodSel = o.userData.k; bodNoteUntil = 0; bodUI(); } else if (o === kitZone || o === panZone) cookKey(); else if (o === kettleZone) kettleKey(); else if (o === tableZone) openMap(true); else if (o === hatchZone) goRoom("maquinas"); else if (o === teleZone) { const k = Object.keys(ORDERS); setOrder(k[(k.indexOf(voy.eng.order) + 1) % k.length]); } else if (o === coalZone || o === fireZone) shovelCoalIn(); else if (o) addLog(); }
 });
 canvas.addEventListener("pointercancel", e => { fingers.delete(e.pointerId); down = null; });
 
@@ -1410,7 +1422,7 @@ const AMBIENT = { calma: 15, lluvia: 12, viento: 11, tormenta: 11, nieve: 7 }, H
 const ambient = () => AMBIENT[climate] + (HOURLY[skyMode] ?? 1.75 * Math.cos((new Date().getHours() + new Date().getMinutes() / 60 - 14) / 12 * Math.PI) - .25);
 function tempUI() {
   state.env = ambient(); const v = state.temp, d = tempGoal(state.paused && state.logs.length ? 1 : state.logs.length, state.env) - v;
-  setText($("temp"), `${Math.round(v)} °C`); setText($("feel"), (v < 10 ? "Hace frío" : v < 15 ? "Hace fresco" : v < 19 ? "Se está bien" : v < 25 ? "Muy a gusto" : "Hace calor") + (d > .7 ? ", subiendo" : d < -.7 ? ", bajando" : ""));
+  setText($("temp"), `${Math.round(v)} °C`); setText($("feel"), (v < 10 ? "Hace frío" : v < 15 ? "Hace fresco" : v < 19 ? "Se está bien" : v < 25 ? "Muy a gusto" : "Hace calor") + (d > .7 ? ", subiendo" : d < -.7 ? ", bajando" : "") + (chill(v) > .05 && !state.cosy ? ". El frío da hambre" : ""));
 }
 function stepWeather(dt, t) {
   driftWeather();
@@ -1548,6 +1560,14 @@ function along(p, d) {   // punto y rumbo a d millas de la salida
 const my = la => Math.log(Math.tan(Math.PI / 4 + clamp(la, -85, 85) * Math.PI / 360)) / (2 * Math.PI);
 const wrapLon = l => ((l + 180) % 360 + 360) % 360 - 180;
 let engAt = Date.now();
+function kettleSong() {   // la tetera silba: sube de tono y se apaga
+  if (!ac || muted) return; const t = ac.currentTime;
+  for (const [f, g] of [[2050, .05], [2075, .04], [4110, .012]]) {
+    const o = ac.createOscillator(), v = ac.createGain(); o.frequency.setValueAtTime(f * .72, t); o.frequency.exponentialRampToValueAtTime(f, t + .9);
+    v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .8); v.gain.setValueAtTime(g, t + 2); v.gain.exponentialRampToValueAtTime(.0001, t + 2.8); o.connect(v).connect(out); o.start(t); o.stop(t + 2.9);
+  }
+  burst("highpass", 3000, .1, 2.8);
+}
 function ding(n) { if (!ac || muted) return; for (let i = 0; i < n; i++) for (const [f, g] of [[1480, .16], [2960, .05], [4100, .03]]) { const t = ac.currentTime + i * .22, o = ac.createOscillator(), v = ac.createGain(); o.frequency.value = f; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + .9); o.connect(v).connect(out); o.start(t); o.stop(t + 1); } }
 function sail(quiet) {
   const T = voy.trip, e = voy.eng, now = Date.now(), was = e.L;
@@ -2449,7 +2469,17 @@ const RATIONS = 4, DISHES = {
   marinero: { name: "Arroz marinero",            mins: 18, food: 70, of: ["arroz", "pescado", "verduras"] },
   estofado: { name: "Estofado de carne",         mins: 25, food: 80, of: ["carne", "verduras", "aceite"] },
 };
-const rations = k => (state.pantry[k] || 0) + RATIONS * stock(k), low = k => GOODS[k].name.toLowerCase();
+// Tetera: aparte de los fogones, así que se puede cocinar a la vez. Un bulto de té o café da para muchas tazas
+const CUPS = 12, DRINKS = {
+  te:   { name: "Té caliente",   the: "té",   mins: 4, cosy: 45, food: 0 },
+  cafe: { name: "Café caliente", the: "café", mins: 6, cosy: 25, food: 5 },
+};
+const portions = k => DRINKS[k] ? CUPS : RATIONS;
+function useUp(k) {   // gasta una ración; si no queda suelta, abre un bulto de la bodega
+  if (!(state.pantry[k] > 0)) { const s = voy.hold.goods[k]; s.c -= s.c / s.n; s.n--; if (!s.n) delete voy.hold.goods[k]; state.pantry[k] = portions(k); }
+  state.pantry[k]--;
+}
+const rations = k => (state.pantry[k] || 0) + portions(k) * stock(k), low = k => GOODS[k].name.toLowerCase();
 const burning = () => state.logs.length > 0 && !state.paused;
 let kitNote = "";
 const mmss = s => { s = Math.ceil(s - .001); return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
@@ -2457,30 +2487,56 @@ function cookDish(id) {
   settle(); const d = DISHES[id]; if (state.cook) return; audio();
   if (!burning()) { kitNote = state.paused ? "La estufa está en pausa. Reanúdala para cocinar." : "Enciende la estufa para cocinar."; return kitUI(); }
   if (d.of.some(k => rations(k) < 1)) return;
-  for (const k of d.of) {
-    if (!(state.pantry[k] > 0)) { const s = voy.hold.goods[k]; s.c -= s.c / s.n; s.n--; if (!s.n) delete voy.hold.goods[k]; state.pantry[k] = RATIONS; }   // se abre un bulto
-    state.pantry[k]--;
-  }
+  d.of.forEach(useUp);
   state.cook = { id, left: d.mins * 60 }; save(); saveVoy(); kitNote = ""; burst("highpass", 2600, .25, .9, .1); burst("lowpass", 500, .4, .15); openKit(false); bodyUI(); bodUI();
 }
 function eat() {
   settle(); if (!state.cook || state.cook.left > 0) return; const d = DISHES[state.cook.id]; audio();
   state.food = Math.min(100, state.food + d.food); state.cook = null; kitNote = `¡Qué rico! ${d.name}: recuperas energía.`; for (let i = 0; i < 4; i++) burst("bandpass", 2400 + 500 * (i % 2), .12, .08, i * .23); save(); bodyUI(); kitUI();
 }
+function brew(id) {
+  settle(); if (state.brew) return; audio();
+  if (!burning()) { kitNote = state.paused ? "La estufa está en pausa. Reanúdala para calentar agua." : "Enciende la estufa para calentar agua."; return kitUI(); }
+  if (rations(id) < 1) return;
+  useUp(id); state.brew = { id, left: DRINKS[id].mins * 60 }; save(); saveVoy(); kitNote = ""; burst("bandpass", 900, .3, 1.1); burst("highpass", 3200, .08, .5, .9); bodyUI(); bodUI(); kitUI();
+}
+function drink() {
+  settle(); if (!state.brew || state.brew.left > 0) return; const d = DRINKS[state.brew.id]; audio();
+  state.cosy = Math.max(state.cosy, d.cosy * 60); state.food = Math.min(100, state.food + d.food); state.brew = null;
+  kitNote = `Qué bien sienta. El ${d.the} te abriga ${d.cosy} minutos.`; for (let i = 0; i < 3; i++) burst("bandpass", 700 + 180 * i, .14, .16, i * .34); save(); bodyUI(); kitUI(); tempUI();
+}
+const kettleKey = () => { if (state.brew && state.brew.left <= 0) drink(); else openKit(!kitOn); };
+$("drink").onclick = drink;
 const feeling = f => f > 75 ? "sin hambre" : f > 45 ? "te sientes bien" : f >= 20 ? "tienes hambre" : "estás sin fuerzas";
 function bodyUI() {
   const c = state.cook, f = Math.round(state.food); setText($("food"), `Energía ${f} %, ` + (c ? (c.left <= 0 ? "comida lista" : burning() ? `comida en ${mmss(c.left)}` : "la comida espera fuego") : feeling(state.food)));
   const ready = c && c.left <= 0; setText($("cook"), ready ? "Comer" : "Cocinar"); $("cook").className = ready ? "ready" : "";
+  const b = state.brew, w = b && DRINKS[b.id], hot = !!b && b.left <= 0; $("drink").hidden = !hot; if (hot) setText($("drink"), `Beber el ${w.the}`);
+  setText($("cup"), b && !hot ? (burning() ? `${w.name} en ${mmss(b.left)}` : `El ${w.the} espera fuego`) : state.cosy > 0 ? `Has entrado en calor: ${Math.ceil(state.cosy / 60)} min` : "");
 }
 const cards = {};
 for (const id in DISHES) {
   const d = DISHES[id], li = document.createElement("li"), t = document.createElement("div"), b = document.createElement("b"), s = document.createElement("small"), m = document.createElement("span"), B = document.createElement("button");
-  b.textContent = d.name; m.textContent = `${d.mins} min · +${d.food} %`; B.textContent = "Cocinar"; B.setAttribute("aria-label", `Cocinar ${d.name}, ${d.mins} minutos`); B.onclick = () => cookDish(id); t.append(b, s); li.append(t, m, B); $("dishes").append(li); cards[id] = { s, B };
+  b.textContent = d.name; m.textContent = `${d.mins} min · +${d.food} %`; B.textContent = "Cocinar"; B.setAttribute("aria-label", `Cocinar ${d.name}, ${d.mins} minutos`); B.onclick = () => cookDish(id); t.append(b, s); li.append(t, m, B); $("plates").append(li); cards[id] = { s, B };
+}
+const cups = {};
+for (const id in DRINKS) {
+  const d = DRINKS[id], li = document.createElement("li"), t = document.createElement("div"), b = document.createElement("b"), s = document.createElement("small"), m = document.createElement("span"), B = document.createElement("button");
+  b.textContent = d.name; m.textContent = `${d.mins} min` + (d.food ? ` · +${d.food} %` : ""); B.onclick = () => state.brew ? drink() : brew(id); t.append(b, s); li.append(t, m, B); $("drinks").append(li); cups[id] = { s, B };
+}
+function cupsUI() {
+  const b = state.brew;
+  for (const id in cups) {
+    const d = DRINKS[id], { s, B } = cups[id], n = rations(id), mine = b?.id === id, hot = mine && b.left <= 0;
+    setText(s, `Abriga ${d.cosy} min. ` + (n < 1 ? `No queda ${d.the}: cómpralo en puerto` : n === 1 ? "Queda 1 taza" : `Quedan ${n} tazas`)); s.className = n < 1 ? "miss" : "";
+    const label = hot ? "Beber" : mine ? mmss(b.left) : "Preparar"; setText(B, label); B.className = hot ? "ready" : ""; B.disabled = mine ? !hot : !!b || n < 1 || !burning();
+    B.setAttribute("aria-label", mine && !hot ? `${d.name}, faltan ${label}` : `${label} ${d.name.toLowerCase()}`);
+  }
 }
 function kitUI() {
-  if (!kitOn) return; const c = state.cook, d = c && DISHES[c.id];
-  setText($("kitfood"), `Energía ${Math.round(state.food)} %`); setText($("kitfeel"), feeling(state.food));
-  setText($("kitnote"), c ? (c.left <= 0 ? `${d.name}: listo para comer.` : burning() ? `${d.name} en el fuego. Faltan ${mmss(c.left)}.` : `${d.name} se ha quedado sin fuego. Enciende la estufa para seguir.`) : kitNote || (burning() ? "Elige un plato. Se hará encima de la estufa." : "Para cocinar, la estufa tiene que estar encendida."));
+  if (!kitOn) return; cupsUI(); const c = state.cook, d = c && DISHES[c.id];
+  setText($("kitfood"), `Energía ${Math.round(state.food)} %`); setText($("kitfeel"), feeling(state.food) + (state.cosy > 0 ? ", en calor" : ""));
+  setText($("kitnote"), c ? (c.left <= 0 ? `${d.name}: listo para comer.` : burning() ? `${d.name} en el fuego. Faltan ${mmss(c.left)}.` : `${d.name} se ha quedado sin fuego. Enciende la estufa para seguir.`) : kitNote || (burning() ? "Elige qué preparar. Se hará encima de la estufa." : "Para cocinar, la estufa tiene que estar encendida."));
   $("eat").hidden = !(c && c.left <= 0);
   for (const id in cards) { const o = DISHES[id], miss = o.of.filter(k => rations(k) < 1); setText(cards[id].s, o.of.map((k, i) => i ? low(k) : GOODS[k].name).join(", ") + (miss.length ? `. Falta ${miss.map(low).join(", ").replace(/, ([^,]*)$/, " y $1")}` : "")); cards[id].s.className = miss.length ? "miss" : ""; cards[id].B.disabled = !!c || !!miss.length || !burning(); }
   setText($("larder"), "Raciones: " + ["pasta", "arroz", "carne", "pescado", "verduras", "aceite", "sal"].map(k => `${low(k)} ${rations(k)}`).join(", ") + ".");
@@ -2538,12 +2594,30 @@ const wok = solid(0x4e8a30, .6), bit = new THREE.BoxGeometry(.016, .012, .014), 
   for (const id in mk) { const o = dishG[id] = new THREE.Group(); mk[id](o); o.visible = false; hob.add(o); }
 }
 const fume = Array.from({ length: 9 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: 0xd8d2c8, transparent: true, depthWrite: false, rotation: i * 2 })); s.userData.o = i / 9; hob.add(s); return s; });
-let hobShown = null, sizzle = 0;
+// Taza de peltre junto a la tetera: aparece al poner el agua y se llena cuando está lista
+const kettleZone = new THREE.Mesh(new THREE.BoxGeometry(.36, .3, .28), zone.material); kettleZone.position.set(-.18, 1.0, .1); stove.add(kettleZone);
+const mug = new THREE.Group(), brewM = { te: new THREE.MeshPhysicalMaterial({ color: 0x8a3c0c, roughness: .1, clearcoat: 1 }), cafe: new THREE.MeshPhysicalMaterial({ color: 0x1c0d06, roughness: .1, clearcoat: 1 }) };
+mug.position.set(.02, .853, .2); mug.rotation.y = -.7; mug.visible = false; stove.add(mug);
+{
+  const tin = new THREE.MeshPhysicalMaterial({ color: 0xe6dfcd, roughness: .32, clearcoat: .7, side: THREE.DoubleSide });
+  lathe(mug, [[0, .002], [.034, .002], [.037, .006], [.038, .068], [.036, .068], [.035, .008], [0, .007]], tin); add(mug, new THREE.TorusGeometry(.037, .0016, 10, 48), M.enamel, 0, .068, 0).rotation.x = Math.PI / 2;
+  add(mug, tube([[.036, .056, 0], [.056, .056, 0], [.062, .036, 0], [.054, .018, 0], [.036, .016, 0]], .0036, 30, 10), tin);
+}
+const brewTop = add(mug, cyl(.0355, .0355, .002, 40), brewM.te, 0, .057, 0, false);
+const wisps = Array.from({ length: 5 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: 0xd8d2c8, transparent: true, depthWrite: false, rotation: i * 2 })); s.userData.o = i / 5; s.userData.noAO = true; mug.add(s); return s; });
+let hobShown = null, sizzle = 0, boil = 0;
+function stepKettle(t, dt) {
+  const b = state.brew, hot = !!b && b.left <= 0, on = !!b && !hot && burning(); mug.visible = !!b; brewTop.visible = hot; if (hot) brewTop.material = brewM[b.id];
+  boil += ((on ? smoothstep(1 - b.left / (DRINKS[b.id].mins * 60), .1, .8) : 0) - boil) * (1 - Math.exp(-dt * 1.5));
+  wisps.forEach(s => { s.visible = hot; const a = (t * .3 + s.userData.o) % 1; s.position.set(.012 * Math.sin(t * .8 + s.userData.o * 20), .07 + a * .16, 0); s.scale.setScalar(.03 + a * .07); s.material.opacity = .22 * Math.sin(a * Math.PI); });
+}
+
 function stepKit(t, dt) {
   const c = state.cook, id = c?.id || "", pan = !!c && !!DISHES[id].pan, on = c && c.left > 0 && burning();
   if (hobShown !== id) { hobShown = id; for (const k in dishG) dishG[k].visible = k === id; hobPot.visible = !!c && !pan; hobPan.visible = pan; idle.pot.visible = !c || pan; idle.pan.visible = !pan; }
   if (id && !calm) dishG[id].position.y = on ? .0012 * Math.sin(t * 23) * Math.sin(t * 7) : 0;
   const v = !c ? 0 : on ? .3 : c.left <= 0 ? .13 : 0; fume.forEach(s => { s.visible = v > 0; const a = (t * .33 + s.userData.o) % 1; s.position.set(.05 * Math.sin(s.userData.o * 40 + t * .6) * (.6 + a), .09 + a * .3, .03 * Math.cos(s.userData.o * 30)); s.material.opacity = v * Math.sin(a * Math.PI) ** 1.3; s.scale.setScalar(.05 + a * .17); });
+  stepKettle(t, dt);
   if (on && room === "cabina" && t > sizzle) { sizzle = t + rand(.15, .5); if (pan) burst("highpass", rand(3500, 5500), .035, rand(.1, .35)); else burst("bandpass", rand(300, 620), .05, .07); }
 }
 bodyUI();
@@ -2613,7 +2687,7 @@ renderer.setAnimationLoop(() => {
   steam.forEach(s => {
     const a = (t * .22 + s.userData.o) % 1;
     s.position.set(-.35 - a * .06 + Math.sin(t * .9 + a * 5) * .05 * a, .985 + a * .5, .15);
-    s.scale.setScalar(.02 + a * .2); s.material.opacity = Math.sin(Math.min(1, a * 1.1) * Math.PI) * .13 * clamp(glow, 0, 1);
+    s.scale.setScalar(.02 + a * .2); s.material.opacity = Math.sin(Math.min(1, a * 1.1) * Math.PI) * (.13 + .3 * boil) * clamp(glow, 0, 1);
   });
 
   // Balanceo del barco: la cabina va con la cámara; el mar y lo que cuelga, no
