@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La estufa del barco</title>
-<meta name="claude:search" content="Juego tranquilo en 3D a bordo de un pequeño barco de vapor. Se alimenta la estufa de leña, que hace de temporizador, se cocina, se prepara té o café, se palea carbón en la caldera, se traza una ruta en un mapa del mundo y se comercia en los puertos. Cabina realista con ojo de buey, clima cambiante, sala de máquinas y bodega. Temporizador ambiental y simulador de navegación y comercio.">
+<meta name="claude:search" content="Juego tranquilo en 3D a bordo de un pequeño barco de vapor. Se alimenta la estufa de leña, que hace de temporizador, se cocina, se prepara té o café, se palea carbón en la caldera, se traza una ruta en un mapa del mundo y se comercia en los puertos. La partida se exporta e importa como archivo. Cabina realista con ojo de buey, clima cambiante, sala de máquinas y bodega. Temporizador ambiental y simulador de navegación y comercio.">
 <meta name="claude:search" content="Temporizador ambiental en 3D con three.js: la cabina realista de un barco de vapor, con una estufa de leña que se alimenta para sumar minutos y un ojo de buey que cambia con la hora y el clima (lluvia, viento, calma soleada, nieve o tormenta). En la mesa hay un mapa del mundo interactivo donde se traza una ruta entre puertos y un barco de hojalata la recorre en tiempo real. En la sala de máquinas hay que echar carbón a la caldera de vapor para que el barco avance. En la bodega se guarda la mercancía que compras y vendes de puerto en puerto. Con esos ingredientes se cocina sobre la estufa. Sirve como pomodoro, juego tranquilo o fondo relajante.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600&display=swap">
 <style>
@@ -46,7 +46,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #salas{display:flex;gap:6px}#salas button{background:#1a100ad9}#salas button:hover{background:#3d2718}#salas [aria-current]{background:#fbe9cf;color:#22130a;font-weight:600}#salas #openmkt{border-color:#ffc98a;color:#ffc98a}
 #vista{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}
 #vista select{background:#1a100ad9}
-@media(max-width:640px){#top{inset:10px 10px auto}#salas{width:100%;gap:4px}#salas button{flex:1 1 auto;padding:0 6px;font-size:15px}#vista{width:100%;gap:8px}#vista label{flex:1 1 0;display:grid;gap:2px}#vista select{width:100%;padding:0 8px}}
+@media(max-width:640px){#top{inset:10px 10px auto}#salas{width:100%;gap:4px}#salas button{flex:1 1 auto;padding:0 6px;font-size:15px}#vista{width:100%;gap:8px}#vista label{flex:1 1 0;display:grid;gap:2px}#vista button{align-self:flex-end}#vista select{width:100%;padding:0 8px}}
 #mkt,#kit{position:fixed;inset:16px 16px 16px auto;width:min(560px,calc(100% - 32px));display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:10px;background:#1a100af5;border:1px solid #fbe9cf26}
 #mkt header,#mktsum,#kit header,#kit .sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}#mkt h1,#kit h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#mktgold,#kitfood{font-size:20px;color:#ffcf6e;font-variant-numeric:tabular-nums}#mktcap,#kitfeel,#larder,#dishes small{color:#e3c7a2}
 #mktnote,#kitnote{margin:0;min-height:2.7em;line-height:1.35;color:#ffc98a}
@@ -59,6 +59,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #dishes{padding:0 14px 0 0;overflow:auto;min-height:0}#dishes ul{list-style:none;margin:0;padding:0}#dishes h2{margin:0 0 4px;font-size:18px;line-height:1.2;font-weight:600;color:#ffc98a}#dishes ul+h2{margin-top:14px}#dishes button{min-width:104px;font-variant-numeric:tabular-nums}#dishes li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 14px;padding:7px 0;border-top:1px solid #fbe9cf1f}#dishes b{display:block;font-weight:600;line-height:1.25}#dishes small{display:block;font-size:14px;line-height:1.25}#dishes .miss{color:#ffb08a}#dishes li>span{white-space:nowrap;font-variant-numeric:tabular-nums}
 #eat,#cook.ready,#drink,#dishes .ready{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#food,#cup{line-height:1.3}#cup{color:#ffc98a}#cup:empty{display:none}
 @media(max-width:640px){#dishes li{grid-template-columns:1fr auto}#dishes li>span{grid-column:1;color:#e3c7a2}#dishes button{grid-column:2;grid-row:1/3}#mkt,#kit{inset:0;width:auto;border:0;border-radius:0;padding:12px;gap:8px}#mkt td{width:76px}#mkt td:nth-child(2){width:58px}}
+#sav{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:16px;border-radius:10px;background:#1a100a;color:inherit;border:1px solid #fbe9cf26}#sav::backdrop{background:#050302a6}#sav header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sav h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#sav p{margin:12px 0;line-height:1.4;color:#e3c7a2}#sav .row{justify-content:flex-start}#savnote{color:#ffc98a!important}#savnote:empty{display:none}#savout,#savyes{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#savout:hover:enabled,#savyes:hover{background:#ec6328}#opensav{background:#1a100ad9}#opensav:hover{background:#3d2718}
 #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
 #msg:empty{display:none}
 @media(max-width:640px){#hud,#maq,#bod{padding:60px 12px 14px;gap:12px}button,select{padding:0 12px}#time{font-size:46px}}
@@ -82,6 +83,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
   <label>Hora <select id="sky">
     <option value="auto">Según el reloj</option><option value="manana">Mañana</option><option value="mediodia">Mediodía</option><option value="tarde">Tarde</option><option value="noche">Noche</option>
   </select></label>
+  <button id="opensav">Partida</button>
 </div>
 </div>
 <div id="hud">
@@ -112,6 +114,14 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
   <div class="row"><button id="trade" title="Tecla V">Comprar y vender</button><button id="supply" hidden>Pedir suministros</button><button id="sound3">Silenciar</button></div>
 </div>
 <div id="fade"></div>
+<dialog id="sav" aria-labelledby="savh">
+  <header><h1 id="savh">Partida</h1><button id="savclose">Cerrar</button></header>
+  <p id="savinfo">Se guarda sola en este navegador. Exporta un archivo para tener una copia o seguir en otro equipo.</p>
+  <p id="savnote" role="status"></p>
+  <div class="row" id="savmain"><button id="savout">Exportar partida</button><button id="savin">Importar partida</button><button id="savnew">Nueva partida</button></div>
+  <div class="row" id="savask" hidden><button id="savyes">Cargar esta partida</button><button id="savno">Cancelar</button></div>
+  <input type="file" id="savfile" accept=".json,application/json" aria-label="Archivo de partida" hidden>
+</dialog>
 <section id="kit" aria-labelledby="kith" hidden>
   <header><h1 id="kith">Cocina</h1><button id="kitclose" title="Tecla Escape">Cerrar</button></header>
   <p class="sum"><b id="kitfood"></b><span id="kitfeel"></span></p>
@@ -167,7 +177,8 @@ try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && Array.isArray(s.logs)) state = s;
 } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+let sealed = false;   // al importar se deja de guardar, para no pisar la partida recién cargada
+const save = () => { if (sealed) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const total = () => state.logs.reduce((s, l) => s + l.left, 0);
 
 // ---------- Temperatura de la cabina ----------
@@ -1242,7 +1253,7 @@ $("per").onchange = e => { state.per = +e.target.value; save(); };
 $("add").onclick = addLog; $("pause").onclick = togglePause; $("sound").onclick = toggleSound;
 $("empty").onclick = () => { state.logs = []; state.paused = false; save(); ui(); };
 addEventListener("keydown", e => {
-  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
+  if ($("sav").open || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
   ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), t: () => room === "cabina" ? kettleKey() : goRoom("cabina", () => openKit(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
 });
 let beat = 0;
@@ -1408,6 +1419,7 @@ try { const c = JSON.parse(localStorage.getItem("estufa-barco-clima2")); if (c) 
 if (wxMode !== "auto") climate = wxMode;
 else if (!climate || Date.now() > wxUntil) { const k = Object.keys(WEATHER); climate = k[Math.random() * k.length | 0]; wxUntil = spell(); }
 function saveWeather() {
+  if (sealed) return;
   try { localStorage.setItem("estufa-barco-clima2", JSON.stringify({ mode: wxMode, now: climate, until: wxUntil })); } catch {}
   $("clima").options[0].textContent = wxMode === "auto" ? `Cambiante (${WNAME[climate]})` : "Cambiante";
 }
@@ -1548,7 +1560,7 @@ if (voy.trip) { const T = voy.trip; if (T.rate > 360) T.rate = 360; if (!T.leg) 
 if (!voy.hold || !voy.hold.goods) voy.hold = { gold: 500, wood: 30, goods: {} };
 stash = voy.hold;
 const portNow = () => voy.trip ? voy.trip.dock || null : PORTS.some(p => p.name === voy.ship.name) ? voy.ship.name : null;
-const saveVoy = () => { try { localStorage.setItem(VKEY, JSON.stringify(voy)); } catch {} };
+const saveVoy = () => { if (sealed) return; try { localStorage.setItem(VKEY, JSON.stringify(voy)); } catch {} };
 let plan = null, planErr = "", planBusy = false, chartDirty = 2, news = "";
 const sailing = () => !!voy.trip;
 function along(p, d) {   // punto y rumbo a d millas de la salida
@@ -2621,6 +2633,75 @@ function stepKit(t, dt) {
   if (on && room === "cabina" && t > sizzle) { sizzle = t + rand(.15, .5); if (pan) burst("highpass", rand(3500, 5500), .035, rand(.1, .35)); else burst("bandpass", rand(300, 620), .05, .07); }
 }
 bodyUI();
+
+// ====================================================================
+// Exportar e importar la partida (JSON)
+// ====================================================================
+const SAVE_ID = "calmship", SAVE_V = 1;
+const snapshot = () => { settle(); sail(); return { juego: SAVE_ID, version: SAVE_V, guardado: new Date().toISOString(), estado: state, viaje: voy, clima: { mode: wxMode, now: climate, left: Math.max(0, wxUntil - Date.now()) }, luz: skyMode }; };
+// Rehace la partida campo a campo: un archivo dañado o retocado no debe poder romper el juego. Devuelve null si no vale
+function readSave(d) {
+  const obj = o => !!o && typeof o === "object" && !Array.isArray(o), num = (v, a, b, def) => Number.isFinite(v) ? clamp(v, a, b) : def, int = (v, a, b, def) => Math.floor(num(v, a, b, def)), has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
+  if (!obj(d) || d.juego !== SAVE_ID || !(d.version <= SAVE_V) || !obj(d.estado) || !Array.isArray(d.estado.logs) || !obj(d.viaje) || !obj(d.viaje.hold) || !obj(d.viaje.eng)) return null;
+  const now = Date.now(), a = d.estado, v = d.viaje, e = v.eng, h = v.hold;
+  const st = { per: [1, 5, 10, 15, 25].includes(a.per) ? a.per : 5, paused: a.paused === true, last: now, logs: a.logs.filter(l => obj(l) && l.dur > 0 && l.left > 0).slice(0, MAX).map(l => { const dur = num(l.dur, 1, 1500, 300); return { dur, left: num(l.left, 0, dur, dur) }; }),
+    temp: num(a.temp, -10, 40, 18), env: num(a.env, -10, 40, 12), food: num(a.food, 0, 100, 80), cosy: num(a.cosy, 0, 3600, 0), pantry: {} };
+  if (obj(a.pantry)) for (const k in GOODS) if (Number.isFinite(a.pantry[k])) st.pantry[k] = int(a.pantry[k], 0, 99, 0);
+  if (obj(a.cook) && has(DISHES, a.cook.id)) st.cook = { id: a.cook.id, left: num(a.cook.left, 0, DISHES[a.cook.id].mins * 60, 0) };
+  if (obj(a.brew) && has(DRINKS, a.brew.id)) st.brew = { id: a.brew.id, left: num(a.brew.left, 0, DRINKS[a.brew.id].mins * 60, 0) };
+  const place = s => obj(s) && Number.isFinite(s.lon) && Number.isFinite(s.lat) ? { name: String(s.name ?? "alta mar").slice(0, 60), lon: wrapLon(s.lon), lat: clamp(s.lat, -85, 85) } : null;
+  const ship = place(v.ship), stops = Array.isArray(v.stops) ? v.stops.slice(0, 12).map(place) : []; if (!ship || stops.includes(null)) return null;
+  const kn = [9, 12, 21].includes(v.kn) ? v.kn : 12, rate = [1, 60, 360].includes(v.rate) ? v.rate : 1, goods = {}; let free = HOLD_MAX;
+  if (obj(h.goods)) for (const k of HAUL) { const g = h.goods[k], n = obj(g) ? Math.min(free, int(g.n, 0, HOLD_MAX, 0)) : 0; if (n) { goods[k] = { n, c: num(g.c, 0, 1e9, 0) }; free -= n; } }
+  const vo = { ship, stops, kn, rate, trip: null, eng: { L: num(e.L, 0, LMAX, 0), p: num(e.p, 0, 1, 0), bunker: num(e.bunker, 0, BMAX, 0), order: has(ORDERS, e.order) ? e.order : "toda" }, hold: { gold: num(h.gold, 0, 1e12, 0), wood: int(h.wood, 0, WOOD_MAX, 0), goods } };
+  if (v.trip) {
+    const T = v.trip, N = obj(T) && Array.isArray(T.pts) ? T.pts.length : 0, up = (l, eq) => l.every((x, i) => Number.isFinite(x) && (!i || x > l[i - 1] || eq && x === l[i - 1]));
+    if (N < 2 || N > 2e5 || !T.pts.every(q => Array.isArray(q) && Number.isFinite(q[0]) && Number.isFinite(q[1])) || !Array.isArray(T.dist) || T.dist.length !== N || !up(T.dist, true)
+      || !Array.isArray(T.marks) || T.marks.length !== stops.length + 1 || T.marks.length < 2 || !up(T.marks) || !T.marks.every(m => Number.isInteger(m) && m >= 0 && m < N) || !Number.isInteger(T.leg) || T.leg < 1 || T.leg >= T.marks.length) return null;
+    vo.trip = { pts: T.pts.map(q => [q[0], q[1]]), dist: [...T.dist], marks: [...T.marks], from: String(T.from ?? "").slice(0, 60), kn: [9, 12, 21].includes(T.kn) ? T.kn : kn, rate, done: num(T.done, 0, T.dist[N - 1], 0), leg: T.leg, last: now };
+    if (PORTS.some(q => q.name === T.dock)) vo.trip.dock = T.dock;
+  }
+  const c = obj(d.clima) ? d.clima : {};
+  return { st, vo, wx: { mode: has(WEATHER, c.mode) ? c.mode : "auto", now: has(WEATHER, c.now) ? c.now : "calma", until: now + num(c.left, 0, 72e4, 0) }, luz: ["manana", "mediodia", "tarde", "noche"].includes(d.luz) ? d.luz : "auto", at: new Date(d.guardado) };
+}
+let incoming = null, dl = null; const inClaude = !!window.claude?.use;
+if (inClaude) window.claude.use("downloads").then(x => { dl = x; }, () => {});
+const savSay = (t, ask = false) => { setText($("savnote"), t); $("savmain").hidden = ask; $("savask").hidden = !ask; if (!ask) incoming = null; else setText($("savyes"), incoming === "nueva" ? "Empezar de cero" : "Cargar esta partida"); };
+async function exportSave() {
+  const d = new Date(), z = n => String(n).padStart(2, "0"), filename = `calmship-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`, data = JSON.stringify(snapshot());
+  if (inClaude) {
+    if (!dl) return savSay("Esta vista no permite descargar archivos. Prueba dentro de unos segundos o abre la página en un navegador.");
+    $("savout").disabled = true;
+    try { await dl.save({ filename, data }); savSay("Partida exportada."); }
+    catch (e) { savSay(e?.code === "declined" ? "No se ha guardado el archivo." : e?.code === "rate_limited" ? "Ya hay una descarga pendiente. Espera un momento y repite." : "No se ha podido descargar. Abre la página en un navegador de ordenador."); }
+    $("savout").disabled = false; return;
+  }
+  const a = document.createElement("a"), url = URL.createObjectURL(new Blob([data], { type: "application/json" })); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1e4); savSay(`Partida exportada: ${filename}`);
+}
+async function pickSave(file) {
+  if (!file) return; let got = null;
+  if (file.size < 2e7) try { got = readSave(JSON.parse(await file.text())); } catch {}
+  if (!got) return savSay("Ese archivo no es una partida válida o está dañado. Tu partida sigue igual.");
+  incoming = got; const { st, vo, at } = got, when = isNaN(at) ? "" : ` del ${at.toLocaleString("es", { dateStyle: "long", timeStyle: "short" })}`;
+  savSay(`Partida${when}: ${oro(vo.hold.gold)} de oro, energía ${Math.round(st.food)} %, ${vo.trip ? vo.trip.dock ? `escala en ${vo.trip.dock}` : `rumbo a ${vo.stops.at(-1).name}` : `barco en ${vo.ship.name}`}. Sustituirá a la partida actual, que se perderá si no la has exportado.`, true); $("savno").focus();
+}
+function loadSave() {
+  if (!incoming) return; if (incoming === "nueva") return newGame(); const { st, vo, wx, luz } = incoming, now = Date.now(), all = { "estufa-barco-clima2": JSON.stringify(wx), "estufa-barco-luz": luz };
+  st.last = now; all[KEY] = JSON.stringify(st); if (vo.trip) vo.trip.last = now; all[VKEY] = JSON.stringify(vo);
+  const old = {}; sealed = true;
+  try { for (const k in all) old[k] = localStorage.getItem(k); for (const k in all) localStorage.setItem(k, all[k]); }
+  catch { try { for (const k in old) if (old[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, old[k]); } catch {} sealed = false; return savSay("El navegador no deja guardar datos en esta página, así que no se puede cargar la partida."); }
+  savSay("Partida cargada. Si la página no se reinicia sola, recárgala."); location.reload();
+}
+function newGame() {
+  sealed = true;
+  try { for (const k of [KEY, VKEY, "estufa-barco-clima2", "estufa-barco-luz"]) localStorage.removeItem(k); } catch {}   // sin almacenamiento, basta con recargar
+  savSay("Empezando de cero. Si la página no se reinicia sola, recárgala."); location.reload();
+}
+$("savnew").onclick = () => { incoming = "nueva"; savSay(`Empezarás en ${PORTS[0].name} con 500 de oro y la despensa inicial. La partida actual se borrará de este navegador: expórtala antes si quieres conservarla.`, true); $("savno").focus(); };
+$("opensav").onclick = () => { savSay(""); $("sav").showModal(); }; $("savclose").onclick = () => $("sav").close(); $("savout").onclick = exportSave;
+$("savin").onclick = () => $("savfile").click(); $("savfile").onchange = e => { pickSave(e.target.files[0]); e.target.value = ""; };
+$("savyes").onclick = loadSave; $("savno").onclick = () => { savSay(""); $("savin").focus(); };
 
 // ====================================================================
 // Bucle
