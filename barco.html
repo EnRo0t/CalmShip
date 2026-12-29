@@ -60,6 +60,8 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #eat,#cook.ready,#drink,#dishes .ready{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#food,#cup{line-height:1.3}#cup{color:#ffc98a}#cup:empty{display:none}
 @media(max-width:640px){#jobs button{flex-basis:40%}#dishes li{grid-template-columns:1fr auto}#dishes li>span{grid-column:1;color:#e3c7a2}#dishes button{grid-column:2;grid-row:1/3}#mkt,#kit{inset:0;width:auto;border:0;border-radius:0;padding:12px;gap:8px}#mkt td{width:76px}#mkt td:nth-child(2){width:58px}}
 #sav{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:16px;border-radius:10px;background:#1a100a;color:inherit;border:1px solid #fbe9cf26}#sav::backdrop{background:#050302a6}#sav header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sav h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#sav p{margin:12px 0;line-height:1.4;color:#e3c7a2}#sav .row{justify-content:flex-start}#savnote{color:#ffc98a!important}#savnote:empty{display:none}#savout,#savyes{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#savout:hover:enabled,#savyes:hover{background:#ec6328}#opensav{background:#1a100ad9}#opensav:hover{background:#3d2718}
+#mini{display:none;min-height:0;width:54px;height:70px;margin:8px auto 0;padding:0;border:3px solid #a87630;border-radius:3px;overflow:hidden}#mini img{display:block;width:100%;height:100%;object-fit:cover}@media(max-aspect-ratio:115/100){#mini{display:block}}
+#retrato{margin:auto;padding:14px;border:10px solid #7a5420;border-radius:4px;outline:3px solid #d0a050;outline-offset:-7px;background:#1a100a;color:inherit;text-align:center}#retrato::backdrop{background:#050302b8}#retrato img{display:block;width:min(480px,calc(100vw - 92px),calc(75vh - 145px));aspect-ratio:3/4;margin:0 auto}#retrato p{margin:10px 0;color:#e3c7a2}
 #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
 #msg:empty{display:none}
 @media(max-width:640px){#hud,#maq,#bod{padding:60px 12px 14px;gap:12px}button,select{padding:0 12px}#time{font-size:46px}}
@@ -87,7 +89,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 </div>
 </div>
 <div id="hud">
-  <div id="clock"><div id="time" role="timer">00:00</div><div><div id="warm"><b id="temp"></b> <span id="feel"></span></div><div id="food"></div><div id="cup"></div><div id="shift"></div><canvas id="dock2" aria-hidden="true" hidden></canvas><div id="info" aria-live="polite"></div><div id="trip"></div></div></div>
+  <div id="clock"><div id="reloj"><div id="time" role="timer">00:00</div><button id="mini" aria-label="Ver tu retrato" hidden><img id="miniimg" alt=""></button></div><div><div id="warm"><b id="temp"></b> <span id="feel"></span></div><div id="food"></div><div id="cup"></div><div id="shift"></div><canvas id="dock2" aria-hidden="true" hidden></canvas><div id="info" aria-live="polite"></div><div id="trip"></div></div></div>
   <div class="row">
     <button id="add" title="Tecla L">Echar un leño</button>
     <label>Cada leño <select id="per">
@@ -114,6 +116,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
   <div class="row"><button id="trade" title="Tecla V">Comprar y vender</button><button id="supply" hidden>Pedir suministros</button><button id="sound3">Silenciar</button></div>
 </div>
 <div id="fade"></div>
+<dialog id="retrato" aria-label="Retrato"><img id="retimg" alt=""><p id="rettxt"></p><button id="retclose">Volver</button></dialog>
 <dialog id="sav" aria-labelledby="savh">
   <header><h1 id="savh">Partida</h1><button id="savclose">Cerrar</button></header>
   <p id="savinfo">Se guarda sola en este navegador. Exporta un archivo para tener una copia o seguir en otro equipo.</p>
@@ -154,6 +157,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 <script src="barco-maquinas.js"></script>
 <script src="barco-bodega.js"></script>
 <script src="barco-mapa.js"></script>
+<script src="barco-retratos.js"></script>
 <script type="module">
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -1254,7 +1258,7 @@ $("per").onchange = e => { state.per = +e.target.value; save(); };
 $("add").onclick = addLog; $("pause").onclick = togglePause; $("sound").onclick = toggleSound;
 $("empty").onclick = () => { state.logs = []; state.paused = false; save(); ui(); };
 addEventListener("keydown", e => {
-  if ($("sav").open || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
+  if ($("sav").open || $("retrato").open || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
   ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), t: () => room === "cabina" ? kettleKey() : goRoom("cabina", () => openKit(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
 });
 let beat = 0;
@@ -1263,8 +1267,8 @@ ui();
 
 // Clic en la leña o la estufa; arrastrar o mover el ratón mira alrededor
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-let down = null, hover = false;
-const hit = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, camera); const l = ray.intersectObjects(room === "bodega" ? bayZones : room === "maquinas" ? [coalZone, fireZone, teleZone] : [zone, stoveZone, tableZone, hatchZone, kitZone, kettleZone, ...(state.cook ? [panZone] : [])]); return (l.find(h => h.object === kettleZone) ?? l[0])?.object; };
+let down = null, hover = false, picZone = null;
+const hit = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, camera); const l = ray.intersectObjects(room === "bodega" ? bayZones : room === "maquinas" ? [coalZone, fireZone, teleZone] : [zone, stoveZone, tableZone, hatchZone, kitZone, kettleZone, ...(picZone ? [picZone] : []), ...(state.cook ? [panZone] : [])]); return (l.find(h => h.object === kettleZone) ?? l[0])?.object; };
 canvas.addEventListener("pointerdown", e => {
   down = { x: e.clientX, y: e.clientY, lx: look.tx, ly: look.ty, far: false }; canvas.setPointerCapture(e.pointerId);
   if (mapOn) { fingers.set(e.pointerId, e); regrab(); Object.assign(goal, view); if (fingers.size > 1) down.far = true; }
@@ -1285,7 +1289,7 @@ canvas.addEventListener("pointermove", e => {
 canvas.addEventListener("pointerup", e => {
   const tap = down && !down.far;
   if (mapOn) { fingers.delete(e.pointerId); if (tap) clickChart(e); if (fingers.size) regrab(); else down = null; return; }
-  down = null; if (tap) { const o = hit(e); if (o?.userData.k) { bodSel = o.userData.k; bodNoteUntil = 0; bodUI(); } else if (o === kitZone || o === panZone) cookKey(); else if (o === kettleZone) kettleKey(); else if (o === tableZone) openMap(true); else if (o === hatchZone) goRoom("maquinas"); else if (o === teleZone) { const k = Object.keys(ORDERS); setOrder(k[(k.indexOf(voy.eng.order) + 1) % k.length]); } else if (o === coalZone || o === fireZone) shovelCoalIn(); else if (o) addLog(); }
+  down = null; if (tap) { const o = hit(e); if (o?.userData.k) { bodSel = o.userData.k; bodNoteUntil = 0; bodUI(); } else if (o === kitZone || o === panZone) cookKey(); else if (o === kettleZone) kettleKey(); else if (o === picZone) openPic(); else if (o === tableZone) openMap(true); else if (o === hatchZone) goRoom("maquinas"); else if (o === teleZone) { const k = Object.keys(ORDERS); setOrder(k[(k.indexOf(voy.eng.order) + 1) % k.length]); } else if (o === coalZone || o === fireZone) shovelCoalIn(); else if (o) addLog(); }
 });
 canvas.addEventListener("pointercancel", e => { fingers.delete(e.pointerId); down = null; });
 
@@ -2635,6 +2639,36 @@ function stepKit(t, dt) {
 bodyUI();
 
 // ====================================================================
+// Retrato de la pared derecha: la cara cambia con la energía
+// ====================================================================
+const FACES = window.RETRATOS || [], faceOf = f => clamp(Math.floor((100 - f) / 100 * FACES.length), 0, FACES.length - 1);
+const MOODS = ["radiante", "contento", "tranquilo", "serio", "preocupado", "hambriento", "desesperado"];
+let picA = null, picB = null, faceNow = -1, faceTex = [];
+if (FACES.length) {
+  const P = new THREE.Group(), w = .51, h = .68; P.position.set(HW - .05 - .008, 1.36, .58); P.rotation.y = -Math.PI / 2; cabin.add(P);
+  const gilt = new THREE.MeshStandardMaterial({ color: 0xb07a2c, roughness: .42, metalness: .75, roughnessMap: M.brass.roughnessMap, bumpMap: grain, bumpScale: .8 });
+  const ring = (W, H, iw, ih, dep, z, m, b) => { const s = roundRect(new THREE.Shape(), W, H, .004); s.holes.push(roundRect(new THREE.Path(), iw, ih, .002)); add(P, metricUV(new THREE.ExtrudeGeometry(s, { depth: dep, bevelSize: b, bevelThickness: b, bevelSegments: 4 }), false, .4), m, 0, 0, z); };
+  ring(w + .13, h + .13, w + .03, h + .03, .016, 0, M.beam, .006); ring(w + .115, h + .115, w + .075, h + .075, .012, .02, gilt, .007); ring(w + .035, h + .035, w - .004, h - .004, .008, .006, gilt, .005);
+  box(P, w + .1, h + .1, .008, M.beam, 0, 0, -.004);
+  const chip = (x, y) => { const g = new THREE.SphereGeometry(.017, 18, 12); g.scale(1, 1, .5); add(P, g, gilt, x, y, .036); }; for (const x of [-1, 1]) for (const y of [-1, 1]) chip(x * (w + .095) / 2, y * (h + .095) / 2);
+  faceTex = FACES.map(u => { const t = new THREE.TextureLoader().load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+  const mat = () => new THREE.MeshPhysicalMaterial({ map: faceTex[0], color: 0xb8b0a8, roughness: .55, clearcoat: .35, clearcoatRoughness: .35, transparent: true });
+  picA = add(P, new THREE.PlaneGeometry(w, h), mat(), 0, 0, .006, false); picB = add(P, new THREE.PlaneGeometry(w, h), mat(), 0, 0, .0075, false); picA.material.transparent = false;
+  picZone = new THREE.Mesh(new THREE.BoxGeometry(w + .13, h + .13, .06), zone.material); P.add(picZone);
+}
+function stepPic(dt) {   // al cambiar de ánimo, un retrato se funde con el siguiente
+  if (!picA) return; const f = faceOf(state.food);
+  if (faceNow < 0) { faceNow = f; picA.material.map = picB.material.map = faceTex[f]; picB.material.opacity = 0; }
+  if (f !== faceNow && picB.material.opacity === 0) { faceNow = f; picB.material.map = faceTex[f]; picB.material.opacity = .001; }
+  if (picB.material.opacity > 0) { picB.material.opacity = Math.min(1, picB.material.opacity + dt / 1.5); if (picB.material.opacity >= 1) { picA.material.map = picB.material.map; picB.material.opacity = 0; } }
+  if ($("miniimg").src !== FACES[f]) $("miniimg").src = FACES[f];
+  picB.visible = picB.material.opacity > 0; if ($("retrato").open) picUI();
+}
+function picUI() { const f = faceOf(state.food); if ($("retimg").src !== FACES[f]) { $("retimg").src = FACES[f]; $("retimg").alt = `Retrato al óleo, con gesto ${MOODS[f]}`; } setText($("rettxt"), `Energía ${Math.round(state.food)} %: ${feeling(state.food)}`); }
+function openPic() { picUI(); $("retrato").showModal(); }
+$("mini").hidden = !FACES.length; $("mini").onclick = openPic; $("retclose").onclick = () => $("retrato").close(); $("retrato").onclick = e => { if (e.target === $("retrato")) $("retrato").close(); };
+
+// ====================================================================
 // Trabajo en el muelle: turnos en tiempo real, que siguen con la página cerrada
 // ====================================================================
 const JOBS = { 5: 30, 15: 100, 30: 220, 60: 480 }, QUIT = 5;   // minutos: oro. El minuto se paga mejor cuanto más largo el turno; si lo dejas, a 5 por minuto entero
@@ -2868,7 +2902,7 @@ renderer.setAnimationLoop(() => {
   }
 
   look.x += (look.tx - look.x) * (1 - Math.exp(-dt * 3)); look.y += (look.ty - look.y) * (1 - Math.exp(-dt * 3));
-  stepChart(t, dt); stepEngine(t, dt); stepKit(t, dt); stepDock(); stepHold(t, dt, roll); if (room === "maquinas") placeMaqCam(roll); else if (room === "bodega") placeHoldCam(roll); else placeCamera(roll); active = room === "maquinas" ? maqS : room === "bodega" ? holdS : scene;
+  stepChart(t, dt); stepEngine(t, dt); stepKit(t, dt); stepDock(); stepPic(dt); stepHold(t, dt, roll); if (room === "maquinas") placeMaqCam(roll); else if (room === "bodega") placeHoldCam(roll); else placeCamera(roll); active = room === "maquinas" ? maqS : room === "bodega" ? holdS : scene;
 
   // Una sola pasada de sombras por fotograma, aunque la escena se dibuje varias veces
   moon.shadow.needsUpdate = flights.length > 0 || frames < 5 || mapK > 0;
