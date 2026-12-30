@@ -13,9 +13,12 @@ html,body{margin:0;height:100%;background:#0b0705;color:#fbe9cf;overflow:hidden;
 canvas{position:fixed;inset:0;display:block;touch-action:none}
 #hud,#maq,#bod{position:fixed;inset:auto 0 0;padding:70px 20px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;background:linear-gradient(transparent,#0b0705e0 60%);pointer-events:none}
 #hud>*,#maq>*,#bod>*{pointer-events:auto}
-#clock{display:flex;align-items:center;gap:14px}
+#clock{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px 13px;width:336px;max-width:100%;padding:9px 12px 8px;font-size:15px;border:2px solid #1c0f07;border-radius:6px;background:#3a2213 center/300px;box-shadow:inset 0 0 0 2px #8a5a2c66,inset 0 0 26px #000a,0 6px 18px #000a;text-shadow:0 1px 2px #000}
+#reloj{display:flex;align-items:center;gap:10px}#clock #time{font-size:34px}#lata{display:block;width:36px;height:43px;margin:0 auto}#hambre,#viaje,#warm{align-self:end;text-align:center}#clock #pct,#clock #bpct,#clock #temp{display:block;margin-top:2px;font-size:15px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}#hambre{min-width:40px}#pct.low{color:#ffb08a}
+#viaje{text-align:center;min-width:62px}#botella{display:block;width:62px;height:37px;margin:0 auto;overflow:visible}#bpct{display:block;margin-top:1px;font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums}
+#paisaje{display:block;width:36px;height:36px;margin:0 auto;filter:drop-shadow(0 1px 1px #0009)}#partes{grid-column:1/-1;padding-top:6px;border-top:1px solid #fbe9cf33;line-height:1.3}@media(min-width:1140px){#hud{align-items:flex-end}#hud .row{margin:0 auto}}
 #time{font-size:52px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
-#info{line-height:1.25;color:#e3c7a2}#warm{line-height:1.3}#temp{font-size:19px;font-variant-numeric:tabular-nums}
+#info{line-height:1.25;color:#e3c7a2}#warm{text-align:center}#temp{display:block;white-space:nowrap;margin-top:1px;font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 button,select{font:inherit;color:inherit;min-height:44px;padding:0 16px;border:1px solid #fbe9cf40;border-radius:6px;background:#2a1a10;cursor:pointer}
 button:hover,select:hover{background:#3d2718}
@@ -25,8 +28,7 @@ button:disabled{opacity:.5;cursor:default}
 #add:hover:enabled,#coal:hover:enabled,#trade:hover:enabled{background:#ec6328}
 label{display:flex;align-items:center;gap:8px}
 [hidden]{display:none!important}
-#trip{width:17em;max-width:calc(100vw - 180px);line-height:1.25;color:#ffc98a}
-#info{width:17em;max-width:calc(100vw - 180px)}
+#trip{line-height:1.25;color:#ffc98a}
 #chart{position:fixed;inset:16px auto auto 16px;width:320px;max-height:calc(100% - 32px);overflow:auto;padding:16px;border-radius:10px;background:#1a100af2;border:1px solid #fbe9cf26;display:grid;gap:12px}
 #chart header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #chart h1{margin:0;font-size:21px;line-height:1.15;font-weight:600}
@@ -50,14 +52,14 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #mkt,#kit{position:fixed;inset:16px 16px 16px auto;width:min(560px,calc(100% - 32px));display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:10px;background:#1a100af5;border:1px solid #fbe9cf26}
 #mkt header,#mktsum,#kit header,#kit .sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}#mkt h1,#kit h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#mktgold,#kitfood{font-size:20px;color:#ffcf6e;font-variant-numeric:tabular-nums}#mktcap,#kitfeel,#larder,#dishes small{color:#e3c7a2}
 #mktnote,#kitnote{margin:0;min-height:2.7em;line-height:1.35;color:#ffc98a}
-#qtys,#jobs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#qtys span,#jobs span{color:#e3c7a2;margin-right:4px}#jobs button{flex:1 1 auto;padding:0 8px}#jobs #jobquit{flex:none;padding:0 14px}#mktnote,#qtys,#jobs{flex-shrink:0}#jobs #jobtxt{flex:1 0 100%;font-variant-numeric:tabular-nums}#shift{color:#ffc98a;line-height:1.3}#shift:empty{display:none}canvas#dock,canvas#dock2{position:static;inset:auto;touch-action:auto;width:100%;height:92px;border-radius:6px}canvas#dock2{height:50px;margin:3px 0;max-width:17em}#qtys [aria-pressed=true]{background:#fbe9cf;color:#22130a;font-weight:600}
+#qtys,#jobs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#qtys span,#jobs span{color:#e3c7a2;margin-right:4px}#jobs button{flex:1 1 auto;padding:0 8px}#jobs #jobquit{flex:none;padding:0 14px}#mktnote,#qtys,#jobs{flex-shrink:0}#jobs #jobtxt{flex:1 0 100%;font-variant-numeric:tabular-nums}#shift{color:#ffc98a;line-height:1.3}#shift:empty{display:none}canvas#dock,canvas#dock2{position:static;inset:auto;touch-action:auto;width:100%;height:92px;border-radius:6px}canvas#dock2{height:50px;margin:3px 0}#qtys [aria-pressed=true]{background:#fbe9cf;color:#22130a;font-weight:600}
 #list{overflow:auto;min-height:0;margin:0 -6px;padding:0 6px}#mkt table{width:100%;border-collapse:collapse}
 #mkt th,#mkt td{padding:4px 6px;text-align:right;font-weight:500;border-top:1px solid #fbe9cf1f;font-variant-numeric:tabular-nums}#mkt thead th{position:sticky;top:0;z-index:1;background:#1a100a;color:#e3c7a2;border:0;font-size:15px}
 #mkt th:first-child{text-align:left}#mkt th span{display:block;line-height:1.2;font-weight:600}#mkt small{display:block;font-size:14px;line-height:1.2;color:#e3c7a2}#mkt .none td:nth-child(2){color:#b09676}
 #mkt td{width:88px}#mkt td button{width:100%;min-height:40px;padding:0 8px;font-variant-numeric:tabular-nums}#mkt .good{border-color:#8fc474;color:#b9e59f}
 #kit{inset:16px auto 16px 16px}#larder{margin:0;line-height:1.35}
 #dishes{padding:0 14px 0 0;overflow:auto;min-height:0}#dishes ul{list-style:none;margin:0;padding:0}#dishes h2{margin:0 0 4px;font-size:18px;line-height:1.2;font-weight:600;color:#ffc98a}#dishes ul+h2{margin-top:14px}#dishes button{min-width:104px;font-variant-numeric:tabular-nums}#dishes li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 14px;padding:7px 0;border-top:1px solid #fbe9cf1f}#dishes b{display:block;font-weight:600;line-height:1.25}#dishes small{display:block;font-size:14px;line-height:1.25}#dishes .miss{color:#ffb08a}#dishes li>span{white-space:nowrap;font-variant-numeric:tabular-nums}
-#eat,#cook.ready,#drink,#dishes .ready{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#food,#cup{line-height:1.3}#cup{color:#ffc98a}#cup:empty{display:none}
+#eat,#cook.ready,#drink,#dishes .ready{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#cup{color:#ffc98a}#cup:empty{display:none}
 @media(max-width:640px){#jobs button{flex-basis:40%}#dishes li{grid-template-columns:1fr auto}#dishes li>span{grid-column:1;color:#e3c7a2}#dishes button{grid-column:2;grid-row:1/3}#mkt,#kit{inset:0;width:auto;border:0;border-radius:0;padding:12px;gap:8px}#mkt td{width:76px}#mkt td:nth-child(2){width:58px}}
 #sav{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:16px;border-radius:10px;background:#1a100a;color:inherit;border:1px solid #fbe9cf26}#sav::backdrop{background:#050302a6}#sav header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sav h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#sav p{margin:12px 0;line-height:1.4;color:#e3c7a2}#sav .row{justify-content:flex-start}#savnote{color:#ffc98a!important}#savnote:empty{display:none}#savout,#savyes{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#savout:hover:enabled,#savyes:hover{background:#ec6328}#opensav{background:#1a100ad9}#opensav:hover{background:#3d2718}
 #mini{display:none;min-height:0;width:54px;height:70px;margin:8px auto 0;padding:0;border:3px solid #a87630;border-radius:3px;overflow:hidden}#mini img{display:block;width:100%;height:100%;object-fit:cover}@media(max-aspect-ratio:115/100){#mini{display:block}}
@@ -65,7 +67,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 .count{position:fixed;left:0;top:0;pointer-events:none;font-size:17px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#ffe2b0;text-shadow:0 1px 3px #000,0 0 8px #000c}.count.off{color:#c9b190}.count.done{color:#ffb347}@media(max-width:640px){.count{font-size:15px}}
 #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
 #msg:empty{display:none}
-@media(max-width:640px){#hud,#maq,#bod{padding:60px 12px 14px;gap:12px}button,select{padding:0 12px}#time{font-size:46px}}
+@media(max-width:640px){#hud,#maq,#bod{padding:60px 12px 14px;gap:12px}#clock{gap:6px 8px;padding:9px 10px 8px}#reloj{gap:6px}#mini{height:46px;width:36px;margin:0;border-width:2px}button,select{padding:0 12px}#time{font-size:46px}}
 </style>
 <script type="importmap">
 {"imports":{
@@ -90,7 +92,19 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 </div>
 </div>
 <div id="hud">
-  <div id="clock"><div id="reloj"><div id="time" role="timer">00:00</div><button id="mini" aria-label="Ver tu retrato" hidden><img id="miniimg" alt=""></button></div><div><div id="warm"><b id="temp"></b> <span id="feel"></span></div><div id="food"></div><div id="cup"></div><div id="shift"></div><canvas id="dock2" aria-hidden="true" hidden></canvas><div id="info" aria-live="polite"></div><div id="trip"></div></div></div>
+  <div id="clock">
+    <div id="reloj"><div id="time" role="timer">00:00</div><button id="mini" aria-label="Ver tu retrato" hidden><img id="miniimg" alt=""></button></div>
+    <div id="hambre"><svg id="lata" viewBox="0 0 48 58" role="img" aria-label="Energía"><path id="lcuerpo" fill="#b9bdbb" stroke="#2a2f2d" stroke-width="1.6" stroke-linejoin="round"/><path id="letiq" fill="#3f8433"/><path id="lpliegues" fill="none" stroke="#17301a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="ltapa" rx="19" ry="4.5" fill="#e4e6e2" stroke="#2a2f2d" stroke-width="1.6"/><path id="lhoja" d="M0 8C-8 4-8-5 0-10 8-5 8 4 0 8ZM0 11V-5" fill="#a9d977" stroke="#24561f" stroke-width="1.4" stroke-linecap="round"/></svg><b id="pct"></b></div>
+    <div id="viaje"><svg id="botella" viewBox="0 0 66 40" role="img" aria-label="Viaje"><defs><clipPath id="botc"><path d="M8 4H36Q44 4 47 10 49 14 53 14H58V26H53Q49 26 47 30 44 36 36 36H8Q3 36 3 31V9Q3 4 8 4Z"/></clipPath></defs>
+      <g clip-path="url(#botc)"><path fill="#bfe0ea" opacity=".45" d="M0 0h66v40H0z"/><g id="bbarco"><g id="bhumo" fill="#f4f1ea"><circle r="2"/><circle r="2"/><circle r="2"/></g><path fill="#e8742c" d="M-4-13h4v7h-4z"/><path fill="#f4ecd8" d="M-7-7H4v4H-7z"/><path fill="#b3271e" d="M-11-3H11L8 4H-9Z"/></g><path fill="#2b7f96" opacity=".9" d="M0 28Q6 26 12 28T24 28 36 28 48 28 60 28V40H0Z"/><path id="bancla" d="M24 24.500V35M20.500 27.500H27.500M18.500 31Q19.500 35 24 35T29.500 31" fill="none" stroke="#fbe9cf" stroke-width="2" stroke-linecap="round"/></g>
+      <path d="M8 4H36Q44 4 47 10 49 14 53 14H58V26H53Q49 26 47 30 44 36 36 36H8Q3 36 3 31V9Q3 4 8 4Z" fill="none" stroke="#e3f2ec" stroke-width="1.800"/><path d="M8 8H33" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/><path id="bcorcho" d="M56 15.500h8v9h-8z" fill="#c08a4e" stroke="#6b4520" stroke-width="1"/></svg><b id="bpct"></b></div>
+    <div id="warm"><svg id="paisaje" viewBox="0 0 40 40" role="img" aria-label="Temperatura">
+<g data-t="palmera"><path d="M17 38Q15 25 20 15" fill="none" stroke="#a8692f" stroke-width="4" stroke-linecap="round"/><g fill="#4fa04a"><path d="M20 15Q12 14 3 22Q12 18 20 15Z"/><path d="M20 15Q13 3 6 11Q14 12 20 15Z"/><path d="M20 15Q18 -5 17 3Q19 8 20 15Z"/><path d="M20 15Q26 -2 31 6Q25 10 20 15Z"/><path d="M20 15Q28 8 37 16Q28 14 20 15Z"/><path d="M20 15Q27 18 34 26Q26 20 20 15Z"/><path d="M20 15Q16 21 11 29Q16 21 20 15Z"/></g></g>
+<g data-t="montana"><path d="M1 36L15 9 29 36Z" fill="#a58a66"/><path d="M15 9L29 36H19Z" fill="#84694a"/><path d="M17 36L28 18 39 36Z" fill="#b89b74"/><path d="M28 18L39 36H31Z" fill="#94784f"/></g>
+<g data-t="nevada"><path d="M1 36L15 9 29 36Z" fill="#8593a3"/><path d="M15 9L29 36H19Z" fill="#657385"/><path d="M17 36L28 18 39 36Z" fill="#97a5b4"/><path d="M15 9L8.300 22l3.700-2 3 4 3-4 3.700 2zM28 18l-5.500 9 3-1.200 2.500 2.700 2.500-2.700 3 1.200z" fill="#fff"/></g>
+<g data-t="iglu"><path d="M2 34A17 19 0 0 1 36 34Z" fill="#eaf4fa"/><path d="M4 26H33M9 19H29M19 15V19M13 19V26M25 19V26M8 26V34M18 26V28" stroke="#86adc6" stroke-width="1.500" fill="none"/><path d="M20 35V31A7 7 0 0 1 34 31V35Z" fill="#d3e6f2" stroke="#86adc6" stroke-width="1.500"/><path d="M23.500 35V31.500A3.500 3.500 0 0 1 30.500 31.500V35Z" fill="#1b2f48"/></g></svg><b id="temp"></b></div>
+    <div id="partes"><div><span id="feel"></span>. <span id="food"></span></div><div id="cup"></div><div id="shift"></div><canvas id="dock2" aria-hidden="true" hidden></canvas><div id="info" aria-live="polite"></div><div id="trip"></div></div>
+  </div>
   <div class="row">
     <button id="add" title="Tecla L">Echar un leño</button>
     <label>Cada leño <select id="per">
@@ -1439,9 +1453,25 @@ const wx = { ...WEATHER[climate] };
 Object.assign(sea, Object.fromEntries(["uCT", "uCloud", "uSea", "uWind", "uRain", "uDrops", "uSnow", "uDrift", "uFoam", "uMist"].map(k => [k, { value: 0 }])));
 const AMBIENT = { calma: 15, lluvia: 12, viento: 11, tormenta: 11, nieve: 7 }, HOURLY = { manana: -.5, mediodia: 1.5, tarde: 1, noche: -2 };
 const ambient = () => AMBIENT[climate] + (HOURLY[skyMode] ?? 1.75 * Math.cos((new Date().getHours() + new Date().getMinutes() / 60 - 14) / 12 * Math.PI) - .25);
+let landNow = "", canNow = -1;
+// La lata se estruja por el centro según se gasta la energía. k: 0 nueva, 1 hecha un higo
+const DENT = [0, .30, .85, 1, .80, .35, 0], JAGL = [0, 3, -2, 2.5, -2.5, 2, 0], JAGR = [0, -2, 2.5, -1.5, 3, -2, 0];
+function drawCan(k) {
+  const top = 7 + 9 * k, bot = 52, tilt = 3.2 * k, L = [], R = [];
+  DENT.forEach((d, i) => { const y = lerp(top, bot, i / 6), t = tilt * (1 - i / 6); L.push([5 + d * 10 * k + JAGL[i] * k, y + t]); R.push([43 - d * 10 * k + JAGR[i] * k, y - t]); });
+  const P = l => l.map(a => a.map(v => v.toFixed(1)).join(" ")).join("L"), arc = (a, b) => `Q24 ${((a[1] + b[1]) / 2 + 9).toFixed(1)} ${b.map(v => v.toFixed(1)).join(" ")}`;
+  $("lcuerpo").setAttribute("d", `M${P(L)}${arc(L[6], R[6])}L${P([...R].reverse())}Z`);
+  const l = L.slice(1, 6), q = R.slice(1, 6).reverse(); $("letiq").setAttribute("d", `M${P(l)}${arc(l[4], q[0])}L${P(q)}Q24 ${((l[0][1] + q[4][1]) / 2 + 9).toFixed(1)} ${P([l[0]])}Z`);
+  const c = (a, x, y) => `M${P([a, [lerp(a[0], 24, .45 + x), a[1] + y], [lerp(a[0], 24, .9), a[1] + y * .2 + 1]])}`;
+  $("lpliegues").setAttribute("d", c(L[2], .1, 4) + c(R[2], 0, -4) + c(L[3], .05, 5) + c(R[4], .1, -5) + c(L[5], 0, -3) + c(R[5], .1, 3)); $("lpliegues").setAttribute("opacity", Math.min(1, k * 1.5).toFixed(2));
+  $("ltapa").setAttribute("transform", `translate(24 ${((L[0][1] + R[0][1]) / 2).toFixed(1)}) rotate(${(-Math.atan2(2 * tilt, 38) * 180 / Math.PI).toFixed(1)})`); $("lhoja").setAttribute("transform", `translate(24 ${(34 + 3 * k).toFixed(1)}) rotate(${(-22 * k).toFixed(0)}) scale(${(1 - .35 * k).toFixed(2)})`);
+}
+$("clock").style.backgroundImage = `linear-gradient(#5e2f1099,#331707c4),url(${window.TEX.oak_wood_planks_d})`;
 function tempUI() {
   state.env = ambient(); const v = state.temp, d = tempGoal(state.paused && state.logs.length ? 1 : state.logs.length, state.env) - v;
-  setText($("temp"), `${Math.round(v)} °C`); setText($("feel"), (v < 10 ? "Hace frío" : v < 15 ? "Hace fresco" : v < 19 ? "Se está bien" : v < 25 ? "Muy a gusto" : "Hace calor") + (d > .7 ? ", subiendo" : d < -.7 ? ", bajando" : "") + (chill(v) > .05 && !state.cosy ? ". El frío da hambre" : ""));
+  const deg = Math.round(v), land = deg >= 20 ? "palmera" : deg >= 15 ? "montana" : deg >= 12 ? "nevada" : "iglu"; setText($("temp"), `${deg} °C`);
+  if (landNow !== land) { landNow = land; for (const g of $("paisaje").querySelectorAll("[data-t]")) g.style.display = g.dataset.t === land ? "" : "none"; $("paisaje").setAttribute("aria-label", { palmera: "Una palmera: calor", montana: "Una montaña: templado", nevada: "Una montaña nevada: fresco", iglu: "Un iglú: frío" }[land]); }
+  setText($("feel"), (v < 10 ? "Hace frío" : v < 15 ? "Hace fresco" : v < 19 ? "Se está bien" : v < 25 ? "Muy a gusto" : "Hace calor") + (d > .7 ? ", subiendo" : d < -.7 ? ", bajando" : "") + (chill(v) > .05 && !state.cosy ? ". El frío da hambre" : ""));
 }
 function stepWeather(dt, t) {
   driftWeather();
@@ -1578,7 +1608,7 @@ function along(p, d) {   // punto y rumbo a d millas de la salida
 }
 const my = la => Math.log(Math.tan(Math.PI / 4 + clamp(la, -85, 85) * Math.PI / 360)) / (2 * Math.PI);
 const wrapLon = l => ((l + 180) % 360 + 360) % 360 - 180;
-let engAt = Date.now();
+let engAt = Date.now(), popAt = -1e9;   // popAt: cuándo se descorchó la botella del tablón al llegar
 function kettleSong() {   // la tetera silba: sube de tono y se apaga
   if (!ac || muted) return; const t = ac.currentTime;
   for (const [f, g] of [[2050, .05], [2075, .04], [4110, .012]]) {
@@ -1588,6 +1618,7 @@ function kettleSong() {   // la tetera silba: sube de tono y se apaga
   burst("highpass", 3000, .1, 2.8);
 }
 function ding(n) { if (!ac || muted) return; for (let i = 0; i < n; i++) for (const [f, g] of [[1480, .16], [2960, .05], [4100, .03]]) { const t = ac.currentTime + i * .22, o = ac.createOscillator(), v = ac.createGain(); o.frequency.value = f; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + .9); o.connect(v).connect(out); o.start(t); o.stop(t + 1); } }
+function corkSound() { if (!ac || muted) return; const t = ac.currentTime, o = ac.createOscillator(), v = ac.createGain(); o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(900, t + .07); v.gain.setValueAtTime(.35, t); v.gain.exponentialRampToValueAtTime(.0001, t + .13); o.connect(v).connect(out); o.start(t); o.stop(t + .15); burst("highpass", 1800, .12, .25); }
 function sail(quiet) {
   const T = voy.trip, e = voy.eng, now = Date.now(), was = e.L;
   if (!T) { steamStep(null, e, Math.max(0, now - engAt) / 3.6e6, () => {}); engAt = now; return; }
@@ -1597,7 +1628,7 @@ function sail(quiet) {
   if (!quiet) { if (was > 2 && e.L <= 2 && e.L > 0) ding(3); if (was > 0 && e.L <= 0) ding(5); }
   if (done) {
     const z = voy.stops.at(-1) || along(T, T.done); voy.ship = { ...z, lon: wrapLon(z.lon) }; voy.trip = null; voy.stops = []; plan = null;
-    news = `Has llegado a ${z.name}.${PORTS.some(p => p.name === z.name) ? " El mercado está abierto." : ""}`; if (!quiet) whistle(); chartDirty = 2; saveVoy(); chartUI();
+    news = `Has llegado a ${z.name}.${PORTS.some(p => p.name === z.name) ? " El mercado está abierto." : ""}`; if (!quiet) { whistle(); popAt = performance.now(); corkSound(); } chartDirty = 2; saveVoy(); chartUI();
   } else if (T.dock) { const z = voy.stops[T.leg - 2]; voy.ship = { ...z, lon: wrapLon(z.lon) }; if (!quiet) whistle(); chartDirty = 2; saveVoy(); chartUI();
   } else { const q = along(T, T.done); voy.ship = { lon: wrapLon(q.lon), lat: q.lat, name: "alta mar" }; }
 }
@@ -2527,7 +2558,9 @@ const kettleKey = () => { if (state.brew && state.brew.left <= 0) drink(); else 
 $("drink").onclick = drink;
 const feeling = f => f > 75 ? "sin hambre" : f > 45 ? "te sientes bien" : f >= 20 ? "tienes hambre" : "estás sin fuerzas";
 function bodyUI() {
-  const c = state.cook, f = Math.round(state.food); setText($("food"), `Energía ${f} %, ` + (c ? (c.left <= 0 ? "comida lista" : burning() ? `comida en ${mmss(c.left)}` : "la comida espera fuego") : feeling(state.food)));
+  const c = state.cook, f = Math.round(state.food), mood = c ? (c.left <= 0 ? "comida lista" : burning() ? `comida en ${mmss(c.left)}` : "la comida espera fuego") : feeling(state.food);
+  setText($("food"), mood[0].toUpperCase() + mood.slice(1)); setText($("pct"), `${f} %`);
+  if (canNow !== f) { canNow = f; drawCan(1 - f / 100); $("pct").setAttribute("class", f < 20 ? "low" : ""); $("lata").setAttribute("aria-label", `Energía ${f} %`); }
   const ready = c && c.left <= 0; setText($("cook"), ready ? "Comer" : "Cocinar"); $("cook").className = ready ? "ready" : "";
   const b = state.brew, w = b && DRINKS[b.id], hot = !!b && b.left <= 0; $("drink").hidden = !hot; if (hot) setText($("drink"), `Beber el ${w.the}`);
   setText($("cup"), b && !hot ? (burning() ? `${w.name} en ${mmss(b.left)}` : `El ${w.the} espera fuego`) : state.cosy > 0 ? `Has entrado en calor: ${Math.ceil(state.cosy / 60)} min` : "");
@@ -2624,6 +2657,18 @@ mug.position.set(.02, .853, .2); mug.rotation.y = -.7; mug.visible = false; stov
 const brewTop = add(mug, cyl(.0355, .0355, .002, 40), brewM.te, 0, .057, 0, false);
 const wisps = Array.from({ length: 5 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: 0xd8d2c8, transparent: true, depthWrite: false, rotation: i * 2 })); s.userData.o = i / 5; s.userData.noAO = true; mug.add(s); return s; });
 let hobShown = null, sizzle = 0, boil = 0;
+// Barco en la botella del tablón: avanza del fondo al cuello según el viaje
+const BOAT = $("bbarco"), PUFFS = [...$("bhumo").children];
+function stepBottle(t) {
+  if ($("hud").hidden) return; const T = voy.trip, pop = (performance.now() - popAt) / 1000, won = pop < 8, dock = !won && (!T || !!T.dock), v = T && !T.dock ? knots(T, voy.eng) : 0, go = v >= .1;
+  const f = won ? 1 : T ? clamp(T.done / T.dist.at(-1), 0, 1) : 0, pct = won ? 100 : Math.min(99, Math.floor(f * 100)), a = calm || !go ? 0 : Math.min(2, .5 + wx.roll * .6);
+  BOAT.setAttribute("transform", `translate(${lerp(15, 36, f).toFixed(2)} ${(26 + Math.sin(t * 2.1) * .7 * a).toFixed(2)}) rotate(${(Math.sin(t * 1.7) * 4.5 * a).toFixed(2)}) scale(.9)`);
+  $("bhumo").style.display = go ? "" : "none"; if (go) PUFFS.forEach((c, i) => { const q = calm ? (i + 1) / 4 : (t * .55 + i / 3) % 1; c.setAttribute("transform", `translate(${(-2 - q * 9).toFixed(1)} ${(-14 - q * 6).toFixed(1)}) scale(${(.6 + q * .9).toFixed(2)})`); c.setAttribute("opacity", (.9 * (1 - q)).toFixed(2)); });
+  $("bancla").style.display = dock ? "" : "none"; $("bancla").setAttribute("transform", f > .5 ? "translate(-12 0)" : "translate(12 0)");
+  $("bcorcho").style.opacity = won && pop > 1 ? 0 : 1; $("bcorcho").setAttribute("transform", won && !calm ? `translate(${(pop * 26).toFixed(1)} ${(-34 * pop + 40 * pop * pop).toFixed(1)}) rotate(${(pop * 300).toFixed(0)} 60 20)` : "");
+  const txt = won || T ? `${pct} %` : portNow() ? "En puerto" : "Fondeado";
+  if ($("bpct").textContent !== txt) { $("bpct").textContent = txt; $("botella").setAttribute("aria-label", won ? "Has llegado a puerto" : T ? `Viaje: ${pct} %` : "Barco sin viaje en marcha"); }
+}
 function stepKettle(t, dt) {
   const b = state.brew, hot = !!b && b.left <= 0, on = !!b && !hot && burning(); mug.visible = !!b; brewTop.visible = hot; if (hot) brewTop.material = brewM[b.id];
   boil += ((on ? smoothstep(1 - b.left / (DRINKS[b.id].mins * 60), .1, .8) : 0) - boil) * (1 - Math.exp(-dt * 1.5));
@@ -2916,7 +2961,7 @@ renderer.setAnimationLoop(() => {
   }
 
   look.x += (look.tx - look.x) * (1 - Math.exp(-dt * 3)); look.y += (look.ty - look.y) * (1 - Math.exp(-dt * 3));
-  stepChart(t, dt); stepEngine(t, dt); stepKit(t, dt); stepDock(); stepPic(dt); stepHold(t, dt, roll); if (room === "maquinas") placeMaqCam(roll); else if (room === "bodega") placeHoldCam(roll); else placeCamera(roll); placeCounts(); active = room === "maquinas" ? maqS : room === "bodega" ? holdS : scene;
+  stepChart(t, dt); stepEngine(t, dt); stepKit(t, dt); stepDock(); stepBottle(t); stepPic(dt); stepHold(t, dt, roll); if (room === "maquinas") placeMaqCam(roll); else if (room === "bodega") placeHoldCam(roll); else placeCamera(roll); placeCounts(); active = room === "maquinas" ? maqS : room === "bodega" ? holdS : scene;
 
   // Una sola pasada de sombras por fotograma, aunque la escena se dibuje varias veces
   moon.shadow.needsUpdate = flights.length > 0 || frames < 5 || mapK > 0;
