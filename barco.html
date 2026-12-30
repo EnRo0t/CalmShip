@@ -62,6 +62,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 #sav{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:16px;border-radius:10px;background:#1a100a;color:inherit;border:1px solid #fbe9cf26}#sav::backdrop{background:#050302a6}#sav header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sav h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#sav p{margin:12px 0;line-height:1.4;color:#e3c7a2}#sav .row{justify-content:flex-start}#savnote{color:#ffc98a!important}#savnote:empty{display:none}#savout,#savyes{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#savout:hover:enabled,#savyes:hover{background:#ec6328}#opensav{background:#1a100ad9}#opensav:hover{background:#3d2718}
 #mini{display:none;min-height:0;width:54px;height:70px;margin:8px auto 0;padding:0;border:3px solid #a87630;border-radius:3px;overflow:hidden}#mini img{display:block;width:100%;height:100%;object-fit:cover}@media(max-aspect-ratio:115/100){#mini{display:block}}
 #retrato{margin:auto;padding:14px;border:10px solid #7a5420;border-radius:4px;outline:3px solid #d0a050;outline-offset:-7px;background:#1a100a;color:inherit;text-align:center}#retrato::backdrop{background:#050302b8}#retrato img{display:block;width:min(480px,calc(100vw - 92px),calc(75vh - 145px));aspect-ratio:3/4;margin:0 auto}#retrato p{margin:10px 0;color:#e3c7a2}
+.count{position:fixed;left:0;top:0;pointer-events:none;font-size:17px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#ffe2b0;text-shadow:0 1px 3px #000,0 0 8px #000c}.count.off{color:#c9b190}.count.done{color:#ffb347}@media(max-width:640px){.count{font-size:15px}}
 #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
 #msg:empty{display:none}
 @media(max-width:640px){#hud,#maq,#bod{padding:60px 12px 14px;gap:12px}button,select{padding:0 12px}#time{font-size:46px}}
@@ -115,6 +116,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
   <div class="gauge"><div><span id="oro">0</span> de oro</div><div><div id="b1" aria-live="polite"></div><div id="b2"></div></div></div>
   <div class="row"><button id="trade" title="Tecla V">Comprar y vender</button><button id="supply" hidden>Pedir suministros</button><button id="sound3">Silenciar</button></div>
 </div>
+<div id="count" class="count" aria-hidden="true" hidden></div><div id="count2" class="count" aria-hidden="true" hidden></div>
 <div id="fade"></div>
 <dialog id="retrato" aria-label="Retrato"><img id="retimg" alt=""><p id="rettxt"></p><button id="retclose">Volver</button></dialog>
 <dialog id="sav" aria-labelledby="savh">
@@ -2628,6 +2630,18 @@ function stepKettle(t, dt) {
   wisps.forEach(s => { s.visible = hot; const a = (t * .3 + s.userData.o) % 1; s.position.set(.012 * Math.sin(t * .8 + s.userData.o * 20), .07 + a * .16, 0); s.scale.setScalar(.03 + a * .07); s.material.opacity = .22 * Math.sin(a * Math.PI); });
 }
 
+// Cuenta atrás flotante sobre la cazuela y la tetera
+const countAt = new THREE.Vector3();
+function floatCount(el, job, x, y, z) {   // x, y, z: dónde flota, en coordenadas de la estufa
+  const on = !!job && room === "cabina" && !mktOn && !kitOn && !mapOn && mapK < .01; if (el.hidden === on) el.hidden = !on; if (!on) return;
+  const done = job.left <= 0; setText(el, done ? "Listo" : mmss(job.left)); el.className = "count" + (done ? " done" : burning() ? "" : " off");
+  stove.localToWorld(countAt.set(x, y, z)).project(camera);
+  el.style.transform = `translate(${((countAt.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - countAt.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,-100%)`;
+}
+function placeCounts() {
+  const c = state.cook; camera.updateMatrixWorld();
+  floatCount($("count"), c, hob.position.x, hob.position.y + (c && DISHES[c.id].pan ? .15 : .21), hob.position.z); floatCount($("count2"), state.brew, -.17, 1.12, .09);
+}
 function stepKit(t, dt) {
   const c = state.cook, id = c?.id || "", pan = !!c && !!DISHES[id].pan, on = c && c.left > 0 && burning();
   if (hobShown !== id) { hobShown = id; for (const k in dishG) dishG[k].visible = k === id; hobPot.visible = !!c && !pan; hobPan.visible = pan; idle.pot.visible = !c || pan; idle.pan.visible = !pan; }
@@ -2902,7 +2916,7 @@ renderer.setAnimationLoop(() => {
   }
 
   look.x += (look.tx - look.x) * (1 - Math.exp(-dt * 3)); look.y += (look.ty - look.y) * (1 - Math.exp(-dt * 3));
-  stepChart(t, dt); stepEngine(t, dt); stepKit(t, dt); stepDock(); stepPic(dt); stepHold(t, dt, roll); if (room === "maquinas") placeMaqCam(roll); else if (room === "bodega") placeHoldCam(roll); else placeCamera(roll); active = room === "maquinas" ? maqS : room === "bodega" ? holdS : scene;
+  stepChart(t, dt); stepEngine(t, dt); stepKit(t, dt); stepDock(); stepPic(dt); stepHold(t, dt, roll); if (room === "maquinas") placeMaqCam(roll); else if (room === "bodega") placeHoldCam(roll); else placeCamera(roll); placeCounts(); active = room === "maquinas" ? maqS : room === "bodega" ? holdS : scene;
 
   // Una sola pasada de sombras por fotograma, aunque la escena se dibuje varias veces
   moon.shadow.needsUpdate = flights.length > 0 || frames < 5 || mapK > 0;
