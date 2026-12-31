@@ -193,11 +193,12 @@ const rand = (a, b) => a + Math.random() * (b - a);
 // Temporizador: cada leño es {dur, left} en segundos; arde el de arriba
 // ====================================================================
 const MAX = 5, KEY = "estufa-barco";
-let state = { per: 5, paused: false, last: Date.now(), logs: [{ dur: 300, left: 300 }, { dur: 300, left: 300 }] };
+let state = { per: 10, per10: true, paused: false, last: Date.now(), logs: [{ dur: 600, left: 600 }, { dur: 600, left: 600 }] };
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && Array.isArray(s.logs)) state = s;
 } catch {}
+if (!state.per10) { if (state.per === 5) state.per = 10; state.per10 = true; }   // las partidas de cuando el leño duraba 5 min pasan a 10, una sola vez
 let sealed = false;   // al importar se deja de guardar, para no pisar la partida recién cargada
 const save = () => { if (sealed) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const total = () => state.logs.reduce((s, l) => s + l.left, 0);
@@ -207,7 +208,10 @@ const total = () => state.logs.reduce((s, l) => s + l.left, 0);
 const STOVE = [0, 6, 9, 11, 12.5, 14], WARM = 12 * 60, COOL = 35 * 60;
 if (!Number.isFinite(state.temp)) state.temp = 18;
 if (!Number.isFinite(state.env)) state.env = 12;          // cabina sin estufa: depende del clima y la hora
-const tempGoal = (n, env) => clamp(env + STOVE[Math.min(n, 5)], 6, 28);
+const EMBERS = 10 * 60;                                   // segundos de brasas tras el último leño; abrigan como medio leño
+if (!Number.isFinite(state.embers)) state.embers = 0;
+const tempGoal = (n, env) => clamp(env + (n < 1 ? STOVE[1] * n : STOVE[Math.min(n, 5)]), 6, 28);
+const heatNow = () => state.logs.length ? (state.paused ? 1 : state.logs.length) : state.embers > 0 ? .5 : 0;
 // ---------- Energía y comida ----------
 // Del todo saciado a sin fuerzas pasan unas 16 h. Con la página cerrada nunca baja del 25 %
 if (!Number.isFinite(state.food)) state.food = 80;
@@ -230,15 +234,16 @@ function settle(quiet) {          // descuenta el tiempo real transcurrido, aunq
   state.last = now;
   burn(dt, quiet); hunger(dt, (before + state.temp) / 2);
 }
+function smoulder(dt) { const use = Math.min(dt, state.embers); if (use > 0) { warm(use, .5); state.embers -= use; } if (dt > use) warm(dt - use, 0); }
 function burn(dt, quiet) {
-  if (state.paused || !state.logs.length) { warm(dt, state.paused && state.logs.length ? 1 : 0); return; }   // con el tiro cerrado solo quedan brasas
+  if (!state.logs.length) return smoulder(dt);
+  if (state.paused) return warm(dt, 1);   // con el tiro cerrado solo quedan brasas
   while (dt > 0 && state.logs.length) {
     const top = state.logs.at(-1), use = Math.min(dt, top.left);
     warm(use, state.logs.length); cookFor(use, quiet); brewFor(use, quiet); top.left -= use; dt -= use;
     if (top.left <= 0.001) state.logs.pop();
   }
-  if (dt > 0) warm(dt, 0);
-  if (!state.logs.length && !quiet) bell();
+  if (!state.logs.length) { state.embers = EMBERS; smoulder(dt); if (!quiet) bell(); }
 }
 settle(true);
 
@@ -1246,7 +1251,7 @@ function addLog() {
 function land(f) {
   scene.remove(f.m);
   settle();
-  state.logs.push({ dur: f.dur, left: f.dur }); state.paused = false;
+  state.logs.push({ dur: f.dur, left: f.dur }); state.paused = false; state.embers = 0;
   fireLogs[Math.min(state.logs.length, MAX) - 1].scale.setScalar(1);
   emit(34, true); burst("lowpass", 220, .7, .25); burst("highpass", 2500, .15, .4, .03);
   save(); ui();
@@ -1257,22 +1262,24 @@ function toggleSound() {
   $("sound").textContent = $("sound2").textContent = $("sound3").textContent = muted ? "Activar sonido" : "Silenciar"; $("sound").setAttribute("aria-pressed", !muted);
 }
 let shown = "";
+const mm = s => { s = Math.ceil(s - .001); return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
 function setText(el, s) { if (el.textContent !== s) el.textContent = s; }
 function ui() {
   const s = Math.ceil(total() - .001), h = s / 3600 | 0, p = n => String(n).padStart(2, "0");
   const txt = (h ? h + ":" : "") + p((s / 60 | 0) % 60) + ":" + p(s % 60), n = state.logs.length;
-  if (txt !== shown) { $("time").textContent = shown = txt; document.title = n ? txt + " · La estufa del barco" : "Fuego apagado · La estufa del barco"; }
+  if (txt !== shown) $("time").textContent = shown = txt;
+  const title = n ? txt + " · La estufa del barco" : state.embers > 0 ? "Brasas · La estufa del barco" : "Fuego apagado · La estufa del barco"; if (document.title !== title) document.title = title;
   setText($("info"), performance.now() < hintUntil ? (noWood ? "No queda leña. Compra en puerto o pide suministros en la bodega." : "La estufa está llena: caben 5 leños.")
-    : flights.length && !n ? "Prendiendo…" : !n ? "El fuego se ha apagado. Echa un leño."
+    : flights.length && !n ? "Prendiendo…" : !n ? (state.embers > 0 ? `Quedan brasas para ${mm(state.embers)}. Echa un leño.` : "El fuego se ha apagado. Echa un leño.")
     : state.paused ? "En pausa, con el tiro cerrado." : (n === 1 ? "1 leño ardiendo" : `${n} leños ardiendo`) + (stash ? `, ${stash.wood} en la bodega.` : "."));
   setText($("add2"), `Echar un leño (${txt})`);
   setText($("pause"), state.paused ? "Reanudar" : "Pausar");
   $("pause").disabled = $("empty").disabled = !n;
 }
-$("per").value = state.per; if (!$("per").value) $("per").value = state.per = 5;
+$("per").value = state.per; if (!$("per").value) $("per").value = state.per = 10;
 $("per").onchange = e => { state.per = +e.target.value; save(); };
 $("add").onclick = addLog; $("pause").onclick = togglePause; $("sound").onclick = toggleSound;
-$("empty").onclick = () => { state.logs = []; state.paused = false; save(); ui(); };
+$("empty").onclick = () => { state.logs = []; state.embers = 0; state.paused = false; save(); ui(); };
 addEventListener("keydown", e => {
   if ($("sav").open || $("retrato").open || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
   ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), t: () => room === "cabina" ? kettleKey() : goRoom("cabina", () => openKit(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
@@ -1468,7 +1475,7 @@ function drawCan(k) {
 }
 $("clock").style.backgroundImage = `linear-gradient(#5e2f1099,#331707c4),url(${window.TEX.oak_wood_planks_d})`;
 function tempUI() {
-  state.env = ambient(); const v = state.temp, d = tempGoal(state.paused && state.logs.length ? 1 : state.logs.length, state.env) - v;
+  state.env = ambient(); const v = state.temp, d = tempGoal(heatNow(), state.env) - v;
   const deg = Math.round(v), land = deg >= 20 ? "palmera" : deg >= 15 ? "montana" : deg >= 12 ? "nevada" : "iglu"; setText($("temp"), `${deg} °C`);
   if (landNow !== land) { landNow = land; for (const g of $("paisaje").querySelectorAll("[data-t]")) g.style.display = g.dataset.t === land ? "" : "none"; $("paisaje").setAttribute("aria-label", { palmera: "Una palmera: calor", montana: "Una montaña: templado", nevada: "Una montaña nevada: fresco", iglu: "Un iglú: frío" }[land]); }
   setText($("feel"), (v < 10 ? "Hace frío" : v < 15 ? "Hace fresco" : v < 19 ? "Se está bien" : v < 25 ? "Muy a gusto" : "Hace calor") + (d > .7 ? ", subiendo" : d < -.7 ? ", bajando" : "") + (chill(v) > .05 && !state.cosy ? ". El frío da hambre" : ""));
@@ -2802,7 +2809,7 @@ function readSave(d) {
   const obj = o => !!o && typeof o === "object" && !Array.isArray(o), num = (v, a, b, def) => Number.isFinite(v) ? clamp(v, a, b) : def, int = (v, a, b, def) => Math.floor(num(v, a, b, def)), has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
   if (!obj(d) || d.juego !== SAVE_ID || !(d.version <= SAVE_V) || !obj(d.estado) || !Array.isArray(d.estado.logs) || !obj(d.viaje) || !obj(d.viaje.hold) || !obj(d.viaje.eng)) return null;
   const now = Date.now(), a = d.estado, v = d.viaje, e = v.eng, h = v.hold;
-  const st = { per: [1, 5, 10, 15, 25].includes(a.per) ? a.per : 5, paused: a.paused === true, last: now, logs: a.logs.filter(l => obj(l) && l.dur > 0 && l.left > 0).slice(0, MAX).map(l => { const dur = num(l.dur, 1, 1500, 300); return { dur, left: num(l.left, 0, dur, dur) }; }),
+  const st = { per: [1, 5, 10, 15, 25].includes(a.per) ? a.per : 10, per10: a.per10 === true, embers: Array.isArray(a.logs) && a.logs.length ? 0 : num(a.embers, 0, EMBERS, 0), paused: a.paused === true, last: now, logs: a.logs.filter(l => obj(l) && l.dur > 0 && l.left > 0).slice(0, MAX).map(l => { const dur = num(l.dur, 1, 1500, 300); return { dur, left: num(l.left, 0, dur, dur) }; }),
     temp: num(a.temp, -10, 40, 18), env: num(a.env, -10, 40, 12), food: num(a.food, 0, 100, 80), cosy: num(a.cosy, 0, 3600, 0), pantry: {} };
   if (obj(a.pantry)) for (const k in GOODS) if (Number.isFinite(a.pantry[k])) st.pantry[k] = int(a.pantry[k], 0, 99, 0);
   if (obj(a.cook) && has(DISHES, a.cook.id)) st.cook = { id: a.cook.id, left: num(a.cook.left, 0, DISHES[a.cook.id].mins * 60, 0) };
@@ -2866,7 +2873,7 @@ $("savyes").onclick = loadSave; $("savno").onclick = () => { savSay(""); $("savi
 // ====================================================================
 // Bucle
 // ====================================================================
-let heat = state.logs.length ? .8 : 0, glow = heat, flash = 0, nextBolt = 7, doorA = 0, gust = 0;
+let heat = state.logs.length ? .8 : 0, glow = heat || (state.embers > 0 ? .5 : 0), flash = 0, nextBolt = 7, doorA = 0, gust = 0;
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), qFire = new THREE.Quaternion(), _ = 0;
 const timer = new THREE.Timer(); timer.connect(document);
 renderer.setAnimationLoop(() => {
@@ -2878,7 +2885,7 @@ renderer.setAnimationLoop(() => {
   let goal = 0;
   if (n) goal = state.paused ? .22 : n === 1 ? lerp(.22, .66, smoothstep(first.left / first.dur, 0, .6)) : .66 + .085 * (n - 1);
   heat += (goal - heat) * (1 - Math.exp(-dt / (goal > heat ? 1.1 : 1.6)));
-  glow += ((n ? .45 + goal * .7 : 0) - glow) * (1 - Math.exp(-dt / (n ? 1.5 : 9)));   // las brasas tardan más en enfriarse
+  glow += ((n ? .45 + goal * .7 : state.embers > 0 ? .28 + .34 * state.embers / EMBERS : 0) - glow) * (1 - Math.exp(-dt / (n ? 1.5 : 9)));   // las brasas tardan más en enfriarse
   const fl = 1 + (calm ? .04 : .16) * (Math.sin(t * 11.3) * Math.sin(t * 7.1) + .6 * Math.sin(t * 23.7 + Math.sin(t * 3)));
   flameU.uH.value = heat < .01 ? 0 : heat * .95 + .08;
   emberU.uE.value = glow;
