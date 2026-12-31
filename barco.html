@@ -63,6 +63,8 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 @media(max-width:640px){#jobs button{flex-basis:40%}#dishes li{grid-template-columns:1fr auto}#dishes li>span{grid-column:1;color:#e3c7a2}#dishes button{grid-column:2;grid-row:1/3}#mkt,#kit{inset:0;width:auto;border:0;border-radius:0;padding:12px;gap:8px}#mkt td{width:76px}#mkt td:nth-child(2){width:58px}}
 #sav{width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:16px;border-radius:10px;background:#1a100a;color:inherit;border:1px solid #fbe9cf26}#sav::backdrop{background:#050302a6}#sav header{display:flex;align-items:center;justify-content:space-between;gap:12px}#sav h1{margin:0;font-size:24px;line-height:1.15;font-weight:600}#sav p{margin:12px 0;line-height:1.4;color:#e3c7a2}#sav .row{justify-content:flex-start}#savnote{color:#ffc98a!important}#savnote:empty{display:none}#savout,#savyes{background:#d9531e;border-color:#d9531e;color:#fff;font-weight:600}#savout:hover:enabled,#savyes:hover{background:#ec6328}#opensav{background:#1a100ad9}#opensav:hover{background:#3d2718}
 #mini{display:none;min-height:0;width:54px;height:70px;margin:8px auto 0;padding:0;border:3px solid #a87630;border-radius:3px;overflow:hidden}#mini img{display:block;width:100%;height:100%;object-fit:cover}@media(max-aspect-ratio:115/100){#mini{display:block}}
+#bita{width:min(430px,calc(100% - 24px));max-height:min(640px,calc(100% - 24px));margin:auto;padding:0;border:9px solid #b08250;border-left-width:20px;border-radius:5px 12px 12px 5px;background:#f3ecd9 radial-gradient(#d3c7aa 1px,#0000 1.3px) 0 0/16px 16px;color:#33291f;box-shadow:0 18px 50px #000a}#bita::backdrop{background:#050302a6}#bita header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#f3ecd9;border-bottom:2px solid #a3281c}#bita h1{margin:0;font-size:22px;line-height:1.15;font-weight:600}#bita button{background:#33291f;color:#f3ecd9;border-color:#33291f}#bita button:hover{background:#54442f}
+#bitavacia{margin:0;padding:18px 16px 22px;line-height:1.4}#viajes{list-style:none;margin:0;padding:0 16px 8px}#viajes li{padding:12px 0;border-bottom:1px solid #9c8c6c}#viajes li:last-child{border:0}#viajes h2{margin:0 0 6px;font-size:18px;line-height:1.25;font-weight:600;color:#8f2218;overflow-wrap:anywhere}#viajes dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;line-height:1.35;font-variant-numeric:tabular-nums}#viajes dt{color:#66563f}#viajes dd{margin:0}
 #retrato{margin:auto;padding:14px;border:10px solid #7a5420;border-radius:4px;outline:3px solid #d0a050;outline-offset:-7px;background:#1a100a;color:inherit;text-align:center}#retrato::backdrop{background:#050302b8}#retrato img{display:block;width:min(480px,calc(100vw - 92px),calc(75vh - 145px));aspect-ratio:3/4;margin:0 auto}#retrato p{margin:10px 0;color:#e3c7a2}
 .count{position:fixed;left:0;top:0;pointer-events:none;font-size:17px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#ffe2b0;text-shadow:0 1px 3px #000,0 0 8px #000c}.count.off{color:#c9b190}.count.done{color:#ffb347}@media(max-width:640px){.count{font-size:15px}}
 #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
@@ -132,6 +134,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
 </div>
 <div id="count" class="count" aria-hidden="true" hidden></div><div id="count2" class="count" aria-hidden="true" hidden></div>
 <div id="fade"></div>
+<dialog id="bita" aria-labelledby="bitah"><header><h1 id="bitah">Cuaderno de bitácora</h1><button id="bitaclose">Cerrar</button></header><p id="bitavacia">Todavía no hay viajes anotados. El primero aparecerá aquí en cuanto zarpes.</p><ol id="viajes"></ol></dialog>
 <dialog id="retrato" aria-label="Retrato"><img id="retimg" alt=""><p id="rettxt"></p><button id="retclose">Volver</button></dialog>
 <dialog id="sav" aria-labelledby="savh">
   <header><h1 id="savh">Partida</h1><button id="savclose">Cerrar</button></header>
@@ -167,7 +170,7 @@ input:focus-visible{outline:3px solid #ffd08a;outline-offset:1px}input:disabled,
   <p id="route" aria-live="polite"></p>
   <div class="row"><button id="go">Zarpar</button><button id="undo">Quitar escala</button><button id="stop" hidden>Fondear aquí</button></div>
   <div class="row"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zship">Barco</button><button id="zall">Mundo</button></div>
-  <div class="row"><button id="mktmap">Mercado</button><button id="tomaq">Máquinas</button><button id="tobod">Bodega</button><button id="add2">Echar un leño</button></div>
+  <div class="row"><button id="mktmap">Mercado</button><button id="tomaq">Máquinas</button><button id="tobod">Bodega</button><button id="tobita" title="Tecla N">Bitácora</button><button id="add2">Echar un leño</button></div>
 </section>
 <script src="barco-recursos.js"></script>
 <script src="barco-maquinas.js"></script>
@@ -1281,17 +1284,18 @@ $("per").onchange = e => { state.per = +e.target.value; save(); };
 $("add").onclick = addLog; $("pause").onclick = togglePause; $("sound").onclick = toggleSound;
 $("empty").onclick = () => { state.logs = []; state.embers = 0; state.paused = false; save(); ui(); };
 addEventListener("keydown", e => {
-  if ($("sav").open || $("retrato").open || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
-  ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), t: () => room === "cabina" ? kettleKey() : goRoom("cabina", () => openKit(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
+  if ($("sav").open || $("retrato").open || $("bita").open || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName) && e.key !== "Escape") return;
+  ({ l: () => mktOn || kitOn ? 0 : room === "cabina" ? addLog() : room === "maquinas" && shovelCoalIn(), b: () => goRoom(room === "bodega" ? "cabina" : "bodega"), v: () => openMkt(!mktOn), p: togglePause, m: toggleSound, s: () => goRoom(room === "maquinas" ? "cabina" : "maquinas"), c: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : room === "cabina" ? openMap(!mapOn) : goRoom("cabina", () => openMap(true)), n: openLog, t: () => room === "cabina" ? kettleKey() : goRoom("cabina", () => openKit(true)), k: () => room === "cabina" ? cookKey() : goRoom("cabina", () => openKit(true)), escape: () => kitOn ? openKit(false) : mktOn ? openMkt(false) : mapOn ? openMap(false) : goRoom("cabina") })[e.key.toLowerCase()]?.();
 });
 let beat = 0;
-setInterval(() => { settle(); save(); ui(); tempUI(); bodyUI(); jobStep(); if (kitOn) kitUI(); if (state && typeof voy !== "undefined") { sail(); if (room === "maquinas") maqUI(); if (room === "bodega" || beat % 4 === 0) bodUI(); if (mktOn && beat % 8 === 0) mktUI(); if (beat++ % 4 === 0) { chartUI(); if (voy.trip) saveVoy(); } } }, 250);
+setInterval(() => { settle(); save(); ui(); tempUI(); bodyUI(); jobStep(); if (kitOn) kitUI(); if (state && typeof voy !== "undefined") { sail(); if (room === "maquinas") maqUI(); if (room === "bodega" || beat % 4 === 0) bodUI(); if (mktOn && beat % 8 === 0) mktUI(); if (beat++ % 4 === 0) { if ($("bita").open) logUI(); chartUI(); if (voy.trip) saveVoy(); } } }, 250);
 ui();
 
 // Clic en la leña o la estufa; arrastrar o mover el ratón mira alrededor
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 let down = null, hover = false, picZone = null;
-const hit = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, camera); const l = ray.intersectObjects(room === "bodega" ? bayZones : room === "maquinas" ? [coalZone, fireZone, teleZone] : [zone, stoveZone, tableZone, hatchZone, kitZone, kettleZone, ...(picZone ? [picZone] : []), ...(state.cook ? [panZone] : [])]); return (l.find(h => h.object === kettleZone) ?? l[0])?.object; };
+const onBook = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, camera); return ray.intersectObject(bookZone).length > 0; };
+const hit = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, camera); const l = ray.intersectObjects(room === "bodega" ? bayZones : room === "maquinas" ? [coalZone, fireZone, teleZone] : [zone, stoveZone, tableZone, bookZone, hatchZone, kitZone, kettleZone, ...(picZone ? [picZone] : []), ...(state.cook ? [panZone] : [])]); return (l.find(h => h.object === kettleZone) ?? l.find(h => h.object === bookZone) ?? l[0])?.object; };
 canvas.addEventListener("pointerdown", e => {
   down = { x: e.clientX, y: e.clientY, lx: look.tx, ly: look.ty, far: false }; canvas.setPointerCapture(e.pointerId);
   if (mapOn) { fingers.set(e.pointerId, e); regrab(); Object.assign(goal, view); if (fingers.size > 1) down.far = true; }
@@ -1300,7 +1304,7 @@ canvas.addEventListener("pointermove", e => {
   if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7) down.far = true;
   if (mapOn) {
     if (fingers.has(e.pointerId)) { fingers.set(e.pointerId, e); if (down?.far) { dragChart(); canvas.style.cursor = "grabbing"; } }
-    else { const q = chartPoint(e); canvas.style.cursor = !q?.in ? "default" : sailing() ? "grab" : nearPort(q) ? "pointer" : "crosshair"; }
+    else { const q = chartPoint(e); canvas.style.cursor = onBook(e) ? "pointer" : !q?.in ? "default" : sailing() ? "grab" : nearPort(q) ? "pointer" : "crosshair"; }
     return;
   }
   if (down && e.pointerType !== "mouse") {
@@ -1311,8 +1315,8 @@ canvas.addEventListener("pointermove", e => {
 });
 canvas.addEventListener("pointerup", e => {
   const tap = down && !down.far;
-  if (mapOn) { fingers.delete(e.pointerId); if (tap) clickChart(e); if (fingers.size) regrab(); else down = null; return; }
-  down = null; if (tap) { const o = hit(e); if (o?.userData.k) { bodSel = o.userData.k; bodNoteUntil = 0; bodUI(); } else if (o === kitZone || o === panZone) cookKey(); else if (o === kettleZone) kettleKey(); else if (o === picZone) openPic(); else if (o === tableZone) openMap(true); else if (o === hatchZone) goRoom("maquinas"); else if (o === teleZone) { const k = Object.keys(ORDERS); setOrder(k[(k.indexOf(voy.eng.order) + 1) % k.length]); } else if (o === coalZone || o === fireZone) shovelCoalIn(); else if (o) addLog(); }
+  if (mapOn) { fingers.delete(e.pointerId); if (tap) { if (onBook(e)) openLog(); else clickChart(e); } if (fingers.size) regrab(); else down = null; return; }
+  down = null; if (tap) { const o = hit(e); if (o?.userData.k) { bodSel = o.userData.k; bodNoteUntil = 0; bodUI(); } else if (o === kitZone || o === panZone) cookKey(); else if (o === kettleZone) kettleKey(); else if (o === picZone) openPic(); else if (o === bookZone) openLog(); else if (o === tableZone) openMap(true); else if (o === hatchZone) goRoom("maquinas"); else if (o === teleZone) { const k = Object.keys(ORDERS); setOrder(k[(k.indexOf(voy.eng.order) + 1) % k.length]); } else if (o === coalZone || o === fireZone) shovelCoalIn(); else if (o) addLog(); }
 });
 canvas.addEventListener("pointercancel", e => { fingers.delete(e.pointerId); down = null; });
 
@@ -1533,7 +1537,7 @@ const ORDERS = {
 const steamGoal = L => L <= 0 ? 0 : Math.min(1, .45 + .275 * L);              // presión a la que tiende la caldera (0 a 1)
 const flowOf = p => Math.min(1, Math.max(0, (p - .2) / .75));                  // con menos de 0,2 la máquina no arranca
 const knots = (T, e) => T.dock ? 0 : T.kn * ORDERS[e.order].v * flowOf(e.p);
-// Avanza el viaje dt horas de barco. atPort(i) avisa al pasar por cada escala
+// Avanza el viaje dt horas de barco. atPort(i, resto) avisa al pasar por cada escala, con las horas que sobran
 function steamStep(T, e, dt, atPort) {
   const o = ORDERS[e.order], tau = TAU / 3600 * (T?.rate || 1), end = T ? T.dist[T.dist.length - 1] : 0;
   for (let i = 0; i < 20000 && dt > 1e-9; i++) {
@@ -1543,7 +1547,7 @@ function steamStep(T, e, dt, atPort) {
     if (T) {
       const v = knots(T, e), nx = T.dist[T.marks[T.leg]];
       if (v > 0 && T.done + v * h >= nx) {
-        const q = Math.max(0, (nx - T.done) / v); T.done = nx; e.L = Math.max(0, e.L - burn * q); dt -= q; const halt = atPort(T.leg); T.leg++;
+        const q = Math.max(0, (nx - T.done) / v); T.done = nx; e.L = Math.max(0, e.L - burn * q); dt -= q; const halt = atPort(T.leg, dt); T.leg++;
         if (T.leg >= T.marks.length) { T.done = end; return true; } if (halt) return false; continue;
       }
       T.done += v * h; if (!v && settled && !burn) return false;               // parado del todo: nada más que calcular
@@ -1603,6 +1607,10 @@ if (voy.rate > 360) voy.rate = 360;
 if (voy.trip) { const T = voy.trip; if (T.rate > 360) T.rate = 360; if (!T.leg) { T.leg = T.marks.findIndex((m, i) => i > 0 && T.dist[m] > T.done); if (T.leg < 1) T.leg = T.marks.length - 1; } }
 if (!voy.hold || !voy.hold.goods) voy.hold = { gold: 500, wood: 30, goods: {} };
 stash = voy.hold;
+if (!Array.isArray(voy.log)) voy.log = [];
+// Bitácora: una anotación por travesía entre puertos. ms es el tiempo navegado, sin contar lo que una partida exportada pasó guardada
+const LOG_MAX = 500, setOut = (T, from) => { T.a = from; T.out = Date.now(); T.ms = 0; };
+function logTrip(T, to, at) { voy.log.push({ a: T.a ?? T.from, b: to, out: T.out ?? null, in: Math.round(at), ms: Number.isFinite(T.ms) ? Math.max(0, Math.round(T.ms)) : null, rate: T.rate }); if (voy.log.length > LOG_MAX) voy.log.shift(); }
 const portNow = () => voy.trip ? voy.trip.dock || null : PORTS.some(p => p.name === voy.ship.name) ? voy.ship.name : null;
 const saveVoy = () => { if (sealed) return; try { localStorage.setItem(VKEY, JSON.stringify(voy)); } catch {} };
 let plan = null, planErr = "", planBusy = false, chartDirty = 2, news = "";
@@ -1630,8 +1638,12 @@ function sail(quiet) {
   const T = voy.trip, e = voy.eng, now = Date.now(), was = e.L;
   if (!T) { steamStep(null, e, Math.max(0, now - engAt) / 3.6e6, () => {}); engAt = now; return; }
   if (T.dock) { T.last = now; steamStep(null, e, Math.max(0, now - engAt) / 3.6e6, () => {}); engAt = now; return; }
-  const dt = Math.max(0, now - T.last) / 3.6e6 * T.rate; T.last = engAt = now;
-  const done = steamStep(T, e, dt, i => { const n = voy.stops[i - 1]?.name; if (i < T.marks.length - 1 && PORTS.some(p => p.name === n)) { T.dock = n; return true; } });   // en cada puerto se atraca para comerciar
+  const dt = Math.max(0, now - T.last) / 3.6e6 * T.rate; if (Number.isFinite(T.ms)) T.ms += Math.max(0, now - T.last); T.last = engAt = now;
+  const done = steamStep(T, e, dt, (i, rest) => {
+    const n = voy.stops[i - 1]?.name, end = i >= T.marks.length - 1, port = PORTS.some(p => p.name === n); if (!end && !port) return;
+    const over = rest / T.rate * 3.6e6; if (Number.isFinite(T.ms)) T.ms -= over; logTrip(T, n || "alta mar", now - over);   // si llegó con la página cerrada, se anota la hora de entonces
+    if (!end) { T.dock = n; return true; }
+  });   // en cada puerto se atraca para comerciar
   if (!quiet) { if (was > 2 && e.L <= 2 && e.L > 0) ding(3); if (was > 0 && e.L <= 0) ding(5); }
   if (done) {
     const z = voy.stops.at(-1) || along(T, T.done); voy.ship = { ...z, lon: wrapLon(z.lon) }; voy.trip = null; voy.stops = []; plan = null;
@@ -1848,6 +1860,7 @@ const boatSteam = Array.from({ length: 7 }, (_, i) => { const s = new THREE.Spri
 
 // ---------- Útiles sobre la mesa ----------
 const candle = new THREE.Group(); candle.position.set(.635, TY, -.33); table.add(candle);
+let bookZone;
 const candleLight = new THREE.PointLight(0xffb067, .3, 3.5, 1.7);
 {
   const LG = (pts, m, p = candle) => add(p, new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(a => new THREE.Vector2(...a))).getPoints(40), 48), m);
@@ -1863,8 +1876,21 @@ const candleLight = new THREE.PointLight(0xffb067, .3, 3.5, 1.7);
   const dv = new THREE.Group(); dv.position.set(-.635, TY + .006, .16); dv.rotation.y = .5; table.add(dv);
   for (const s of [-1, 1]) { const L1 = add(dv, new RoundedBoxGeometry(.006, .005, .1, 2, .002), M.brass, s * .012, 0, -.02); L1.rotation.y = s * .24; const n = cyl(.0024, .0003, .062, 10); n.rotateX(Math.PI / 2); const L2 = add(dv, n, M.steel, s * .0315, 0, .058); L2.rotation.y = s * .24; }
   add(dv, cyl(.009, .009, .009, 24), M.brass, 0, 0, -.068); const hd = cyl(.004, .005, .022, 16); hd.rotateX(Math.PI / 2); add(dv, hd, M.brass, 0, 0, -.084);
-  // Lápiz
-  const pc = new THREE.Group(); pc.position.set(.64, TY + .0045, .12); pc.rotation.y = 1.25; table.add(pc);
+  // Cuaderno de bitácora: tapas de cartón kraft y dos grapas
+  const nb = new THREE.Group(); nb.position.set(.645, TY, .11); nb.rotation.y = -.07; table.add(nb);
+  const kraft = tex(440, 692, (g, w, h) => {
+    g.fillStyle = "#b5854f"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { g.strokeStyle = `rgba(${Math.random() < .5 ? "70,40,18" : "235,200,150"},${rand(.05, .22)})`; const x = rand(0, w), y = rand(0, h), a = rand(0, 7), l = rand(3, 13); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    g.fillStyle = "rgba(60,32,12,.28)"; g.fillRect(0, 0, 12, h); g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = "700 66px Georgia,serif"; g.fillText("BITÁCORA", w / 2 + 6, 170, 370); g.fillRect(56, 200, w - 100, 5);
+    g.font = "600 34px Georgia,serif"; g.fillText("CalmShip", w / 2 + 6, 252); for (let y = 500; y < 640; y += 52) g.fillRect(70, y, w - 128, 3);
+  }), NW = .11, NH = .173;
+  const cover = new THREE.MeshStandardMaterial({ color: 0xa87a48, roughness: .95 });
+  add(nb, new RoundedBoxGeometry(NW, .0022, NH, 2, .001), cover, 0, .0011, 0); add(nb, new THREE.BoxGeometry(NW - .003, .006, NH - .004), new THREE.MeshStandardMaterial({ color: 0xe9dfc6, roughness: 1 }), -.0008, .005, 0); add(nb, new RoundedBoxGeometry(NW, .0022, NH, 2, .001), cover, 0, .009, 0);
+  const face = new THREE.PlaneGeometry(NW - .001, NH - .001); face.rotateX(-Math.PI / 2); add(nb, face, new THREE.MeshStandardMaterial({ map: kraft, roughness: .95 }), 0, .0104, 0, false);
+  for (const z of [-.045, .045]) add(nb, new THREE.BoxGeometry(.0012, .0012, .012), M.steel, -NW / 2 + .0004, .0095, z);
+  bookZone = new THREE.Mesh(new THREE.BoxGeometry(NW + .03, .04, NH + .03), zone.material); bookZone.position.y = .02; nb.add(bookZone);
+  // Lápiz, encima del cuaderno
+  const pc = new THREE.Group(); pc.position.set(.64, TY + .0151, .15); pc.rotation.y = .3; table.add(pc);
   const pb = cyl(.0042, .0042, .13, 6); pb.rotateZ(Math.PI / 2); add(pc, pb, new THREE.MeshStandardMaterial({ color: 0x7d1f16, roughness: .45 })); const pt = cyl(.0042, .0007, .018, 12); pt.rotateZ(Math.PI / 2); add(pc, pt, M.split, .074, 0, 0);
   // Cartas enrolladas
   const pm2 = new THREE.MeshStandardMaterial({ map: (() => { const t = new THREE.CanvasTexture(paper); t.colorSpace = THREE.SRGBColorSpace; return t; })(), color: 0xe6d9b8, roughness: 1, side: THREE.DoubleSide });
@@ -1890,6 +1916,18 @@ function openMap(on) {
 }
 const dur = h => { const m = Math.round(h * 60), d = Math.floor(m / 1440); return d ? `${d} d ${Math.round(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : m >= 1 ? `${m} min` : "menos de 1 min"; };
 const when = ms => { const d = new Date(ms), n = new Date(), k = Math.round((new Date(d).setHours(0, 0, 0, 0) - n.setHours(0, 0, 0, 0)) / 864e5), t = d.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }); return k === 0 ? `hoy a las ${t}` : k === 1 ? `mañana a las ${t}` : d.toLocaleDateString("es", { day: "numeric", month: "long", ...(d.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) }) + ` a las ${t}`; };
+// ---------- Cuaderno de bitácora ----------
+const logDate = ms => new Date(ms).toLocaleString("es", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }), LOGPACE = { 60: " (a 1 h por minuto)", 360: " (a 6 h por minuto)" };
+let logSeen = "";
+function logUI() {
+  const T = voy.trip, cap = n => n === "alta mar" ? "Alta mar" : n, long = l => l.ms === null ? "Sin anotar" : dur(l.ms / 3.6e6) + (LOGPACE[l.rate] || "");
+  const now = T && !T.dock ? [{ a: T.a ?? T.from, b: voy.stops.slice(T.leg - 1).find((q, i, l) => i === l.length - 1 || PORTS.some(p => p.name === q.name))?.name ?? "alta mar", out: T.out ?? null, in: 0, ms: Number.isFinite(T.ms) ? T.ms : null, rate: T.rate }] : [];
+  const rows = [...now, ...voy.log.slice().reverse()].map(l => [`${cap(l.a)} → ${cap(l.b)}`, l.out ? logDate(l.out) : "Sin anotar", l.in ? logDate(l.in) : "En travesía", long(l), l.in ? l.b === "alta mar" ? "Fondeo" : "Entrada" : "Entrada"]);
+  const key = JSON.stringify(rows); if (key === logSeen) return; logSeen = key; $("bitavacia").hidden = rows.length > 0; $("viajes").hidden = !rows.length;
+  $("viajes").replaceChildren(...rows.map(([t, out, arr, d, w]) => { const li = document.createElement("li"), h = document.createElement("h2"), dl = document.createElement("dl"); h.textContent = t; for (const [k, v] of [["Salida", out], [w, arr], ["Duración", d]]) { const a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = k; b.textContent = v; dl.append(a, b); } li.append(h, dl); return li; }));
+}
+function openLog() { if ($("bita").open) return; audio(); sail(); logUI(); $("bita").showModal(); $("bita").scrollTop = 0; }
+$("tobita").onclick = openLog; $("bitaclose").onclick = () => $("bita").close(); $("bita").onclick = e => { if (e.target === $("bita")) { const q = $("bita").getBoundingClientRect(); if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) $("bita").close(); } };
 function chartUI() {
   const T = voy.trip, dest = voy.stops.at(-1)?.name; let s = "", tl = "";
   if (T) {
@@ -1926,8 +1964,8 @@ $("kn").value = voy.kn; if (!$("kn").value) $("kn").value = voy.kn = 12; $("rate
 $("kn").onchange = e => { voy.kn = +e.target.value; saveVoy(); chartUI(); };
 $("rate").onchange = e => { sail(); voy.rate = +e.target.value; if (voy.trip) voy.trip.rate = voy.rate; saveVoy(); chartUI(); };
 $("undo").onclick = () => { voy.stops.pop(); news = ""; saveVoy(); replan(); };
-$("go").onclick = () => { if (voy.job) return; if (voy.trip) { if (!voy.trip.dock) return; audio(); delete voy.trip.dock; voy.trip.last = Date.now(); if (voy.eng.order === "para") voy.eng.order = "toda"; whistle(); saveVoy(); chartUI(); maqUI(); return; } if (!plan) return; audio(); const r = v => Math.round(v * 1e4) / 1e4; voy.trip = { pts: plan.pts.map(p => p.map(r)), dist: plan.dist.map(r), marks: plan.marks, from: voy.ship.name, kn: voy.kn, rate: voy.rate, done: 0, leg: 1, last: Date.now() }; if (voy.eng.order === "para") voy.eng.order = "toda"; maqUI(); news = ""; whistle(); saveVoy(); chartDirty = 2; chartUI(); $("stop").focus(); };
-$("stop").onclick = () => { sail(); if (!voy.trip) return; const at = voy.trip.dock; voy.trip = null; voy.stops = []; plan = null; news = at ? `Te quedas en ${at}.` : "Has fondeado en alta mar."; saveVoy(); chartDirty = 2; chartUI(); };
+$("go").onclick = () => { if (voy.job) return; if (voy.trip) { if (!voy.trip.dock) return; audio(); setOut(voy.trip, voy.trip.dock); delete voy.trip.dock; voy.trip.last = Date.now(); if (voy.eng.order === "para") voy.eng.order = "toda"; whistle(); saveVoy(); chartUI(); maqUI(); return; } if (!plan) return; audio(); const r = v => Math.round(v * 1e4) / 1e4; voy.trip = { pts: plan.pts.map(p => p.map(r)), dist: plan.dist.map(r), marks: plan.marks, from: voy.ship.name, kn: voy.kn, rate: voy.rate, done: 0, leg: 1, last: Date.now() }; setOut(voy.trip, voy.ship.name); if (voy.eng.order === "para") voy.eng.order = "toda"; maqUI(); news = ""; whistle(); saveVoy(); chartDirty = 2; chartUI(); $("stop").focus(); };
+$("stop").onclick = () => { sail(); if (!voy.trip) return; const at = voy.trip.dock; if (!at) logTrip(voy.trip, "alta mar", Date.now()); voy.trip = null; voy.stops = []; plan = null; news = at ? `Te quedas en ${at}.` : "Has fondeado en alta mar."; saveVoy(); chartDirty = 2; chartUI(); };
 $("zin").onclick = () => { goal.k *= 1.8; clampView(goal); }; $("zout").onclick = () => { goal.k /= 1.8; clampView(goal); }; $("zall").onclick = world; $("zship").onclick = () => flyTo(voy.ship.lon, voy.ship.lat, Math.max(goal.k, 24));
 $("openmap").onclick = () => room === "cabina" ? openMap(true) : goRoom("cabina", () => openMap(true)); $("close").onclick = () => openMap(false); $("add2").onclick = () => addLog();
 sail(true); if (!voy.trip) replan(); else chartUI();
@@ -2819,11 +2857,14 @@ function readSave(d) {
   const kn = [9, 12, 21].includes(v.kn) ? v.kn : 12, rate = [1, 60, 360].includes(v.rate) ? v.rate : 1, goods = {}; let free = HOLD_MAX;
   if (obj(h.goods)) for (const k of HAUL) { const g = h.goods[k], n = obj(g) ? Math.min(free, int(g.n, 0, HOLD_MAX, 0)) : 0; if (n) { goods[k] = { n, c: num(g.c, 0, 1e9, 0) }; free -= n; } }
   const vo = { ship, stops, kn, rate, trip: null, eng: { L: num(e.L, 0, LMAX, 0), p: num(e.p, 0, 1, 0), bunker: num(e.bunker, 0, BMAX, 0), order: has(ORDERS, e.order) ? e.order : "toda" }, hold: { gold: num(h.gold, 0, 1e12, 0), wood: int(h.wood, 0, WOOD_MAX, 0), goods } };
+  const day = x => Number.isFinite(x) && x > 0 && x < 8e15;
+  vo.log = (Array.isArray(v.log) ? v.log : []).filter(l => obj(l) && typeof l.a === "string" && typeof l.b === "string" && day(l.in)).slice(-LOG_MAX).map(l => ({ a: l.a.slice(0, 60), b: l.b.slice(0, 60), out: day(l.out) ? l.out : null, in: l.in, ms: Number.isFinite(l.ms) ? clamp(l.ms, 0, 1e13) : null, rate: [1, 60, 360].includes(l.rate) ? l.rate : 1 }));
   if (v.trip) {
     const T = v.trip, N = obj(T) && Array.isArray(T.pts) ? T.pts.length : 0, up = (l, eq) => l.every((x, i) => Number.isFinite(x) && (!i || x > l[i - 1] || eq && x === l[i - 1]));
     if (N < 2 || N > 2e5 || !T.pts.every(q => Array.isArray(q) && Number.isFinite(q[0]) && Number.isFinite(q[1])) || !Array.isArray(T.dist) || T.dist.length !== N || !up(T.dist, true)
       || !Array.isArray(T.marks) || T.marks.length !== stops.length + 1 || T.marks.length < 2 || !up(T.marks) || !T.marks.every(m => Number.isInteger(m) && m >= 0 && m < N) || !Number.isInteger(T.leg) || T.leg < 1 || T.leg >= T.marks.length) return null;
     vo.trip = { pts: T.pts.map(q => [q[0], q[1]]), dist: [...T.dist], marks: [...T.marks], from: String(T.from ?? "").slice(0, 60), kn: [9, 12, 21].includes(T.kn) ? T.kn : kn, rate, done: num(T.done, 0, T.dist[N - 1], 0), leg: T.leg, last: now };
+    if (typeof T.a === "string") vo.trip.a = T.a.slice(0, 60); if (day(T.out)) { vo.trip.out = T.out; vo.trip.ms = num(T.ms, 0, 1e13, 0); }
     if (PORTS.some(q => q.name === T.dock)) vo.trip.dock = T.dock;
   }
   const at = vo.trip ? vo.trip.dock : PORTS.some(q => q.name === ship.name) ? ship.name : null;
